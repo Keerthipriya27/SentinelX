@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Risk Analysis</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/risk_analysis.css' %}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            <h2>CYBERSEC</h2>
+            <p>Threat Monitoring</p>
+        </div>
+
+        <button type="button" onclick="openDashboard()">
+            Dashboard
+        </button>
+
+        <button type="button" onclick="openNodes()">
+            View Nodes
+        </button>
+
+        <button type="button" onclick="openThreats()">
+            View Threats
+        </button>
+
+        <button type="button" onclick="openAddThreat()">
+            Add Threat
+        </button>
+
+        <button type="button" class="active">
+            Risk Analysis
+        </button>
+
+        <button type="button" onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="top-bar">
+
+            <div>
+                <h1>Risk Analysis</h1>
+                <p>Threat risk assessment and analysis</p>
+            </div>
+
+            <div class="user-info">
+                Logged in as:
+                <strong>{{ username }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="formula-card">
+
+            <h2>Risk Calculation</h2>
+
+            <p>
+                Risk Score =
+                (0.5 × Threat Severity) +
+                (0.3 × Vulnerability) +
+                (0.2 × Suspicious Activity)
+            </p>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+                    <h2>Threat Risk Analysis</h2>
+                    <p>Calculated risk information for detected threats</p>
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Threat ID</th>
+
+                        <th>Node</th>
+
+                        <th>Severity</th>
+
+                        <th>Vulnerability</th>
+
+                        <th>Suspicious Activity</th>
+
+                        <th>Risk Score</th>
+
+                        <th>Risk Level</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for threat in threats %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ threat.threat_id }}</strong>
+                        </td>
+
+                        <td>
+                            {{ threat.node.node_id }}
+                        </td>
+
+                        <td>
+                            {{ threat.threat_severity|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {{ threat.vulnerability|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {{ threat.suspicious_activity|floatformat:2 }}
+                        </td>
+
+                        <td>
+
+                            <span class="score">
+                                {{ threat.risk_score|floatformat:2 }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if threat.risk_level == 'LOW' %}
+
+                            <span class="risk-badge low">
+                                LOW
+                            </span>
+
+                            {% elif threat.risk_level == 'MEDIUM' %}
+
+                            <span class="risk-badge medium">
+                                MEDIUM
+                            </span>
+
+                            {% elif threat.risk_level == 'HIGH' %}
+
+                            <span class="risk-badge high">
+                                HIGH
+                            </span>
+
+                            {% elif threat.risk_level == 'CRITICAL' %}
+
+                            <span class="risk-badge critical">
+                                CRITICAL
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty-message">
+                            No threats available for analysis.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function openDashboard() {
+    window.location.href =
+        "{% url 'threat_monitoring_dashboard' %}";
+}
+
+function openNodes() {
+    window.location.href =
+        "{% url 'threat_nodes' %}";
+}
+
+function openThreats() {
+    window.location.href =
+        "{% url 'threat_list' %}";
+}
+
+function openAddThreat() {
+    window.location.href =
+        "{% url 'add_threat' %}";
+}
+
+function logout() {
+    window.location.href =
+        "{% url 'threat_logout' %}";
+}
+
+</script>
+
+</body>
+</html>

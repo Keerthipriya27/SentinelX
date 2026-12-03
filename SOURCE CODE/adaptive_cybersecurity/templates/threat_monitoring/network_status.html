@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Network Status</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/network_status.css' %}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+
+            <h2>CYBERSEC</h2>
+
+            <p>Threat Monitoring</p>
+
+        </div>
+
+
+        <button type="button"
+                onclick="openDashboard()">
+
+            Dashboard
+
+        </button>
+
+
+        <button type="button"
+                onclick="openNodes()">
+
+            View Nodes
+
+        </button>
+
+
+        <button type="button"
+                onclick="openThreats()">
+
+            View Threats
+
+        </button>
+
+
+        <button type="button"
+                onclick="openAddThreat()">
+
+            Add Threat
+
+        </button>
+
+
+        <button type="button"
+                onclick="openRiskAnalysis()">
+
+            Risk Analysis
+
+        </button>
+
+
+        <button type="button"
+                onclick="openThreatHistory()">
+
+            Threat History
+
+        </button>
+
+
+        <button type="button"
+                class="active">
+
+            Network Status
+
+        </button>
+
+
+        <button type="button"
+                onclick="logout()"
+                class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>Network Status</h1>
+
+                <p>
+                    Current status of network nodes and associated threats
+                </p>
+
+            </div>
+
+
+            <div class="user-info">
+
+                Logged in as:
+
+                <strong>{{ username }}</strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Node Cards -->
+
+        <div class="node-grid">
+
+
+            {% for node in nodes %}
+
+            <div class="node-card">
+
+
+                <div class="node-header">
+
+                    <div>
+
+                        <h2>
+                            {{ node.node_id }}
+                        </h2>
+
+                        <p>
+                            {{ node.node_name }}
+                        </p>
+
+                    </div>
+
+
+                    {% if node.status == 'ACTIVE' %}
+
+                    <span class="status active">
+                        ACTIVE
+                    </span>
+
+                    {% else %}
+
+                    <span class="status inactive">
+                        INACTIVE
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="node-info">
+
+                    <div class="info-item">
+
+                        <span>Node Type</span>
+
+                        <strong>
+                            {{ node.get_node_type_display }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>IP Address</span>
+
+                        <strong>
+                            {{ node.ip_address }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>Trust Score</span>
+
+                        <strong class="trust-score">
+                            {{ node.trust_score|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>Vulnerability</span>
+
+                        <strong class="vulnerability">
+                            {{ node.vulnerability_score|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>Total Threats</span>
+
+                        <strong>
+                            {{ node.threat_count }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>Highest Risk</span>
+
+                        {% if node.highest_risk %}
+
+                        <strong class="risk-score">
+                            {{ node.highest_risk|floatformat:2 }}
+                        </strong>
+
+                        {% else %}
+
+                        <strong class="no-risk">
+                            No Threat
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Trust Bar -->
+
+                <div class="progress-section">
+
+                    <div class="progress-label">
+
+                        <span>Trust Level</span>
+
+                        <span>
+                            {{ node.trust_score|floatformat:2 }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-bar">
+
+                        <div class="trust-progress"
+                             style="width: {{ node.trust_score|floatformat:2|default:'0' }}%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Vulnerability Bar -->
+
+                <div class="progress-section">
+
+                    <div class="progress-label">
+
+                        <span>Vulnerability Level</span>
+
+                        <span>
+                            {{ node.vulnerability_score|floatformat:2 }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-bar">
+
+                        <div class="vulnerability-progress"
+                             style="width: {{ node.vulnerability_score|floatformat:2|default:'0' }}%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+            <div class="empty-message">
+
+                No network nodes found.
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+function openDashboard() {
+
+    window.location.href =
+        "{% url 'threat_monitoring_dashboard' %}";
+
+}
+
+
+function openNodes() {
+
+    window.location.href =
+        "{% url 'threat_nodes' %}";
+
+}
+
+
+function openThreats() {
+
+    window.location.href =
+        "{% url 'threat_list' %}";
+
+}
+
+
+function openAddThreat() {
+
+    window.location.href =
+        "{% url 'add_threat' %}";
+
+}
+
+
+function openRiskAnalysis() {
+
+    window.location.href =
+        "{% url 'risk_analysis' %}";
+
+}
+
+
+function openThreatHistory() {
+
+    window.location.href =
+        "{% url 'threat_history' %}";
+
+}
+
+
+function logout() {
+
+    window.location.href =
+        "{% url 'threat_logout' %}";
+
+}
+
+</script>
+
+</body>
+
+</html>

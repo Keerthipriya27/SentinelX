@@ -1,0 +1,333 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Threat Monitoring Login | Adaptive Cybersecurity
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/login.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+
+    <div class="login-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="login-info">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-radar"></i>
+
+            </div>
+
+            <span class="system-label">
+                ADAPTIVE CYBERSECURITY
+            </span>
+
+            <h1>
+                Threat<br>
+                <span>Monitoring</span>
+            </h1>
+
+            <p>
+                Monitor network activity, detect security
+                threats, analyze risk levels, and maintain
+                real-time threat information.
+            </p>
+
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+
+                    <div>
+                        <strong>Network Monitoring</strong>
+                        <span>
+                            Monitor connected network nodes
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <strong>Threat Detection</strong>
+                        <span>
+                            Record and analyze detected threats
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <strong>Risk Analysis</strong>
+                        <span>
+                            Calculate and classify threat risk
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+
+            <div class="login-card-header">
+
+                <div class="shield-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <span>
+                    SECURE ACCESS
+                </span>
+
+                <h2>
+                    Monitoring Login
+                </h2>
+
+                <p>
+                    Sign in to access the Threat Monitoring
+                    control panel.
+                </p>
+
+            </div>
+
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter monitoring username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()">
+
+                            <i class="fa-solid fa-eye"
+                               id="passwordIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit"
+                        class="login-button">
+
+                    <span>
+                        Access Monitoring
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+            </form>
+
+
+            <div class="login-security">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <span>
+                    Authorized monitoring personnel only
+                </span>
+
+            </div>
+
+
+            <!-- BACK -->
+
+            <button type="button"
+                    class="back-button"
+                    onclick="openHome()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Main System
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="page-footer">
+
+        Adaptive Policy-Oriented Cybersecurity
+
+        <span>•</span>
+
+        Threat Monitoring Module
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const icon =
+        document.getElementById("passwordIcon");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+
+function openHome() {
+
+    window.location.href = "/";
+
+}
+
+</script>
+
+</body>
+
+</html>

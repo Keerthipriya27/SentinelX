@@ -1,0 +1,575 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if node %}
+            Edit Network Node
+        {% else %}
+            Add Network Node
+        {% endif %}
+        | Adaptive Cybersecurity
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/node_form.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<div class="page-container">
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <a href="{% url 'admin_dashboard' %}"
+               class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </a>
+
+            <div>
+
+                <span>NETWORK MANAGEMENT</span>
+
+                <h1>
+                    {% if node %}
+                        Edit Network Node
+                    {% else %}
+                        Add Network Node
+                    {% endif %}
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-info">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>{{ username }}</span>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE INTRO -->
+
+        <div class="page-intro">
+
+            <div class="intro-icon">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    {% if node %}
+                        Update Network Node
+                    {% else %}
+                        Register New Network Node
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {% if node %}
+                        Update the configuration and security
+                        information of this network node.
+                    {% else %}
+                        Add a network device to the
+                        cybersecurity monitoring system.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+
+        <div class="form-card">
+
+
+            <div class="form-header">
+
+                <div>
+
+                    <span>NODE CONFIGURATION</span>
+
+                    <h3>
+                        Network Node Information
+                    </h3>
+
+                </div>
+
+                <div class="secure-label">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Secure Configuration
+
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h4>Basic Information</h4>
+
+                            <p>
+                                Identify the network device.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- NODE ID -->
+
+                        <div class="form-group">
+
+                            <label for="node_id">
+
+                                Node ID
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-fingerprint"></i>
+
+                                <input
+                                    type="text"
+                                    id="node_id"
+                                    name="node_id"
+                                    placeholder="Example: N001"
+                                    value="{% if node %}{{ node.node_id }}{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Unique identification for this node.
+                            </small>
+
+                        </div>
+
+
+                        <!-- NODE NAME -->
+
+                        <div class="form-group">
+
+                            <label for="node_name">
+
+                                Node Name
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-server"></i>
+
+                                <input
+                                    type="text"
+                                    id="node_name"
+                                    name="node_name"
+                                    placeholder="Example: Web Server"
+                                    value="{% if node %}{{ node.node_name }}{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Enter a meaningful device name.
+                            </small>
+
+                        </div>
+
+
+                        <!-- NODE TYPE -->
+
+                        <div class="form-group">
+
+                            <label for="node_type">
+
+                                Node Type
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper select-wrapper">
+
+                                <i class="fa-solid fa-network-wired"></i>
+
+                                <select
+                                    id="node_type"
+                                    name="node_type"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select Node Type
+                                    </option>
+
+                                    <option value="SERVER"
+                                        {% if node.node_type == 'SERVER' %}selected{% endif %}>
+                                        Server
+                                    </option>
+
+                                    <option value="ROUTER"
+                                        {% if node.node_type == 'ROUTER' %}selected{% endif %}>
+                                        Router
+                                    </option>
+
+                                    <option value="IOT"
+                                        {% if node.node_type == 'IOT' %}selected{% endif %}>
+                                        IoT Device
+                                    </option>
+
+                                    <option value="WORKSTATION"
+                                        {% if node.node_type == 'WORKSTATION' %}selected{% endif %}>
+                                        Workstation
+                                    </option>
+
+                                    <option value="DATABASE"
+                                        {% if node.node_type == 'DATABASE' %}selected{% endif %}>
+                                        Database Server
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <small>
+                                Select the type of network device.
+                            </small>
+
+                        </div>
+
+
+                        <!-- IP ADDRESS -->
+
+                        <div class="form-group">
+
+                            <label for="ip_address">
+
+                                IP Address
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-globe"></i>
+
+                                <input
+                                    type="text"
+                                    id="ip_address"
+                                    name="ip_address"
+                                    placeholder="Example: 192.168.1.10"
+                                    value="{% if node %}{{ node.ip_address }}{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                IPv4 or IPv6 address.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION -->
+
+                <div class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h4>Security Information</h4>
+
+                            <p>
+                                Configure the initial security
+                                characteristics of the node.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- TRUST SCORE -->
+
+                        <div class="form-group">
+
+                            <label for="trust_score">
+
+                                Trust Score
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-shield-heart"></i>
+
+                                <input
+                                    type="number"
+                                    id="trust_score"
+                                    name="trust_score"
+                                    min="0"
+                                    max="1"
+                                    step="0.01"
+                                    placeholder="0.50"
+                                    value="{% if node %}{{ node.trust_score }}{% else %}0.50{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Value between 0.00 and 1.00.
+                            </small>
+
+                        </div>
+
+
+                        <!-- VULNERABILITY SCORE -->
+
+                        <div class="form-group">
+
+                            <label for="vulnerability_score">
+
+                                Vulnerability Score
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                <input
+                                    type="number"
+                                    id="vulnerability_score"
+                                    name="vulnerability_score"
+                                    min="0"
+                                    max="1"
+                                    step="0.01"
+                                    placeholder="0.50"
+                                    value="{% if node %}{{ node.vulnerability_score }}{% else %}0.50{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Value between 0.00 and 1.00.
+                            </small>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-group">
+
+                            <label for="status">
+
+                                Node Status
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper select-wrapper">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                <select
+                                    id="status"
+                                    name="status"
+                                    required
+                                >
+
+                                    <option value="ACTIVE"
+                                        {% if not node or node.status == 'ACTIVE' %}selected{% endif %}>
+                                        Active
+                                    </option>
+
+                                    <option value="INACTIVE"
+                                        {% if node.status == 'INACTIVE' %}selected{% endif %}>
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <small>
+                                Current operational status.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION BOX -->
+
+                <div class="security-info">
+
+                    <div class="security-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Security Configuration
+                        </strong>
+
+                        <p>
+                            Trust and vulnerability scores are used
+                            later by the Threat Monitoring and
+                            Adaptive Decision modules for risk
+                            analysis and policy selection.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a href="{% url 'node_list' %}"
+                       class="cancel-button">
+
+                        Cancel
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="save-button">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        {% if node %}
+                            Update Node
+                        {% else %}
+                            Save Network Node
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Secure Network Management
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>

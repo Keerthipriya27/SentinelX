@@ -1,0 +1,888 @@
+{% extends 'adaptive_decision/base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+    Decision Analysis | CyberSec
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/adaptive_decision/decision_analysis.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- PAGE HEADER -->
+
+<header class="top-bar">
+
+    <div>
+
+        <div class="page-label">
+            DECISION ENGINE
+        </div>
+
+        <h1>
+            Decision Analysis
+        </h1>
+
+        <p>
+            Analyze threat and node information before
+            distributed security decision-making.
+        </p>
+
+    </div>
+
+
+    <div class="user-area">
+
+        <span>
+            Logged in as
+        </span>
+
+        <strong>
+            {{ username }}
+        </strong>
+
+    </div>
+
+</header>
+
+
+
+<!-- INTRO -->
+
+<section class="intro-card">
+
+    <div class="intro-content">
+
+        <div class="section-label">
+            ANALYSIS INPUT
+        </div>
+
+        <h2>
+            Select an active threat
+        </h2>
+
+        <p>
+            The selected threat becomes the input for
+            the adaptive decision engine.
+        </p>
+
+    </div>
+
+
+    <div class="input-status">
+
+        <span></span>
+
+        THREAT INPUT READY
+
+    </div>
+
+</section>
+
+
+
+<!-- THREAT SELECTION -->
+
+<section class="content-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-label">
+                ACTIVE THREATS
+            </div>
+
+            <h2>
+                Threat Selection
+            </h2>
+
+            <p>
+                Choose the threat that needs adaptive
+                security analysis.
+            </p>
+
+        </div>
+
+
+        <div class="count-badge">
+
+            {{ active_threats|length }}
+
+            ACTIVE
+
+        </div>
+
+    </div>
+
+
+
+    <div class="threat-list">
+
+        {% for threat in active_threats %}
+
+        <div class="threat-item
+            {% if selected_threat and selected_threat.threat_id == threat.threat_id %}
+                selected
+            {% endif %}">
+
+
+            <div class="threat-main">
+
+                <div class="threat-icon">
+                    T
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ threat.threat_id }}
+                    </strong>
+
+                    <span>
+                        {{ threat.get_threat_type_display }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="threat-risk">
+
+                <span>
+                    Risk
+                </span>
+
+                <strong>
+                    {{ threat.risk_score|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <button type="button"
+                    class="analyze-button"
+                    onclick="analyzeThreat('{{ threat.threat_id }}')">
+
+                Analyze
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h3>
+                No Active Threats
+            </h3>
+
+            <p>
+                No active threats are available for analysis.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+{% if selected_threat %}
+
+
+<!-- SELECTED THREAT -->
+
+<section class="content-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-label">
+                SELECTED THREAT
+            </div>
+
+            <h2>
+                {{ selected_threat.threat_id }}
+            </h2>
+
+            <p>
+
+                {{ selected_threat.get_threat_type_display }}
+
+                detected on
+
+                {{ selected_threat.node.node_id }}
+
+            </p>
+
+        </div>
+
+
+        {% if selected_threat.risk_level == 'LOW' %}
+
+        <span class="risk-badge low">
+            LOW
+        </span>
+
+        {% elif selected_threat.risk_level == 'MEDIUM' %}
+
+        <span class="risk-badge medium">
+            MEDIUM
+        </span>
+
+        {% elif selected_threat.risk_level == 'HIGH' %}
+
+        <span class="risk-badge high">
+            HIGH
+        </span>
+
+        {% else %}
+
+        <span class="risk-badge critical">
+            CRITICAL
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <div class="analysis-grid">
+
+
+        <!-- THREAT SEVERITY -->
+
+        <div class="analysis-card">
+
+            <span>
+                THREAT SEVERITY
+            </span>
+
+            <strong>
+                {{ selected_threat.threat_severity|floatformat:2 }}
+            </strong>
+
+            <small>
+                Weight: 0.50
+            </small>
+
+        </div>
+
+
+
+        <!-- VULNERABILITY -->
+
+        <div class="analysis-card">
+
+            <span>
+                VULNERABILITY
+            </span>
+
+            <strong>
+                {{ selected_threat.vulnerability|floatformat:2 }}
+            </strong>
+
+            <small>
+                Weight: 0.30
+            </small>
+
+        </div>
+
+
+
+        <!-- SUSPICIOUS ACTIVITY -->
+
+        <div class="analysis-card">
+
+            <span>
+                SUSPICIOUS ACTIVITY
+            </span>
+
+            <strong>
+                {{ selected_threat.suspicious_activity|floatformat:2 }}
+            </strong>
+
+            <small>
+                Weight: 0.20
+            </small>
+
+        </div>
+
+
+
+        <!-- RISK SCORE -->
+
+        <div class="analysis-card highlight">
+
+            <span>
+                RISK SCORE
+            </span>
+
+            <strong>
+                {{ selected_threat.risk_score|floatformat:2 }}
+            </strong>
+
+            <small>
+                Calculated threat risk
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- NODE STATE -->
+
+<section class="content-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-label">
+                NODE STATE
+            </div>
+
+            <h2>
+                Affected Network Node
+            </h2>
+
+            <p>
+                Node information supplied to the
+                decision engine.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="node-grid">
+
+
+        <div class="node-info">
+
+            <span>
+                NODE ID
+            </span>
+
+            <strong>
+                {{ selected_threat.node.node_id }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                NODE NAME
+            </span>
+
+            <strong>
+                {{ selected_threat.node.node_name }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                NODE TYPE
+            </span>
+
+            <strong>
+                {{ selected_threat.node.get_node_type_display }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                IP ADDRESS
+            </span>
+
+            <strong>
+                {{ selected_threat.node.ip_address }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                TRUST SCORE
+            </span>
+
+            <strong class="trust">
+                {{ selected_threat.node.trust_score|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                VULNERABILITY
+            </span>
+
+            <strong class="vulnerability">
+                {{ selected_threat.node.vulnerability_score|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="node-info">
+
+            <span>
+                NODE STATUS
+            </span>
+
+            <strong class="active">
+                {{ selected_threat.node.status }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- RISK CONTRIBUTION -->
+
+<section class="content-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-label">
+                RISK BREAKDOWN
+            </div>
+
+            <h2>
+                Risk Score Contribution
+            </h2>
+
+            <p>
+                Individual weighted factors contributing
+                to the final risk score.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="contribution-grid">
+
+
+        <!-- SEVERITY -->
+
+        <div class="contribution-card">
+
+            <div class="contribution-top">
+
+                <span>
+                    THREAT SEVERITY
+                </span>
+
+                <strong>
+                    {{ severity_contribution|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <div class="formula">
+
+                0.50 ×
+
+                {{ selected_threat.threat_severity|floatformat:2 }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VULNERABILITY -->
+
+        <div class="contribution-card">
+
+            <div class="contribution-top">
+
+                <span>
+                    VULNERABILITY
+                </span>
+
+                <strong>
+                    {{ vulnerability_contribution|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <div class="formula">
+
+                0.30 ×
+
+                {{ selected_threat.vulnerability|floatformat:2 }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACTIVITY -->
+
+        <div class="contribution-card">
+
+            <div class="contribution-top">
+
+                <span>
+                    SUSPICIOUS ACTIVITY
+                </span>
+
+                <strong>
+                    {{ activity_contribution|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <div class="formula">
+
+                0.20 ×
+
+                {{ selected_threat.suspicious_activity|floatformat:2 }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- POLICIES -->
+
+<section class="content-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="section-label">
+                POLICY INPUT
+            </div>
+
+            <h2>
+                Available Security Policies
+            </h2>
+
+            <p>
+                Enabled policies available for the
+                later decision-selection stage.
+            </p>
+
+        </div>
+
+
+        <div class="count-badge">
+
+            {{ policies|length }}
+
+            ENABLED
+
+        </div>
+
+    </div>
+
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    POLICY
+                </th>
+
+                <th>
+                    ACTION
+                </th>
+
+                <th>
+                    PRIORITY
+                </th>
+
+                <th>
+                    PROTECTION
+                </th>
+
+                <th>
+                    ENFORCEMENT COST
+                </th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for policy in policies %}
+
+            <tr>
+
+                <td>
+
+                    <strong>
+                        {{ policy.policy_name }}
+                    </strong>
+
+                    <span class="description">
+                        {{ policy.description }}
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span class="action-badge">
+
+                        {{ policy.get_action_display }}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    {{ policy.priority }}
+
+                </td>
+
+
+                <td>
+
+                    {{ policy.protection_score|floatformat:2 }}
+
+                </td>
+
+
+                <td>
+
+                    {{ policy.enforcement_cost|floatformat:2 }}
+
+                </td>
+
+            </tr>
+
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="5">
+
+                    <div class="empty-state compact">
+
+                        <i class="fa-solid fa-shield"></i>
+
+                        <h3>
+                            No Enabled Policies
+                        </h3>
+
+                        <p>
+                            Create or enable a security policy
+                            from the Admin module.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- NEXT STAGE -->
+
+<section class="next-card">
+
+    <div>
+
+        <div class="section-label">
+            NEXT STAGE
+        </div>
+
+        <h2>
+            Network Topology
+        </h2>
+
+        <p>
+            The threat and node information are prepared.
+            The next stage defines neighboring nodes and
+            communication relationships for distributed analysis.
+        </p>
+
+    </div>
+
+
+    <button type="button"
+            class="next-button"
+            onclick="openNetworkTopology()">
+
+        Continue to Network Topology
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+
+{% else %}
+
+
+<!-- NO THREAT -->
+
+<section class="empty-large">
+
+    <div class="empty-icon">
+
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+    </div>
+
+
+    <h2>
+        No Threat Selected
+    </h2>
+
+
+    <p>
+        Add or activate a threat in Threat Monitoring
+        to begin decision analysis.
+    </p>
+
+
+    <button type="button"
+            class="empty-button"
+            onclick="openDashboard()">
+
+        Back to Dashboard
+
+    </button>
+
+</section>
+
+
+{% endif %}
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        •
+    </span>
+
+    <span>
+        Decision Engine
+    </span>
+
+</footer>
+
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+function analyzeThreat(threatId) {
+
+    window.location.href =
+        "{% url 'decision_analysis' %}?threat=" +
+        encodeURIComponent(threatId);
+
+}
+
+</script>
+
+{% endblock %}

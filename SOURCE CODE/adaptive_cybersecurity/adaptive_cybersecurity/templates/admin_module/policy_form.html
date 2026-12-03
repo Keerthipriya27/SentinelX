@@ -1,0 +1,703 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if policy %}
+            Edit Security Policy
+        {% else %}
+            Add Security Policy
+        {% endif %}
+        | Adaptive Cybersecurity
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/policy_form.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="back-button"
+                    onclick="openPolicyList()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+            <div>
+
+                <span>POLICY MANAGEMENT</span>
+
+                <h1>
+                    {% if policy %}
+                        Edit Security Policy
+                    {% else %}
+                        Add Security Policy
+                    {% endif %}
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-info">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>{{ username }}</span>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- INTRO -->
+
+        <div class="page-intro">
+
+            <div class="intro-icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+            <div>
+
+                <span>ADAPTIVE POLICY ENGINE</span>
+
+                <h2>
+                    {% if policy %}
+                        Update Security Policy
+                    {% else %}
+                        Create Security Policy
+                    {% endif %}
+                </h2>
+
+                <p>
+                    Define the rules used by the adaptive
+                    cybersecurity system for threat mitigation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+
+        <div class="form-card">
+
+
+            <div class="form-header">
+
+                <div>
+
+                    <span>POLICY CONFIGURATION</span>
+
+                    <h3>Security Policy Information</h3>
+
+                </div>
+
+                <div class="secure-label">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Secure Configuration
+
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h4>Basic Information</h4>
+
+                            <p>
+                                Define the identity and purpose
+                                of the security policy.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- POLICY NAME -->
+
+                        <div class="form-group full-width">
+
+                            <label for="policy_name">
+
+                                Policy Name
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-file-shield"></i>
+
+                                <input
+                                    type="text"
+                                    id="policy_name"
+                                    name="policy_name"
+                                    placeholder="Example: Block Critical Threats"
+                                    value="{% if policy %}{{ policy.policy_name }}{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Enter a clear and meaningful policy name.
+                            </small>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full-width">
+
+                            <label for="description">
+
+                                Description
+
+                            </label>
+
+                            <div class="textarea-wrapper">
+
+                                <i class="fa-solid fa-align-left"></i>
+
+                                <textarea
+                                    id="description"
+                                    name="description"
+                                    placeholder="Describe what this security policy does..."
+                                >{% if policy %}{{ policy.description }}{% endif %}</textarea>
+
+                            </div>
+
+                            <small>
+                                Explain the purpose of this policy.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- POLICY ACTION -->
+
+                <div class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h4>Policy Action</h4>
+
+                            <p>
+                                Select the security action that
+                                should be applied.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-options">
+
+
+                        <label class="action-option allow">
+
+                            <input
+                                type="radio"
+                                name="action"
+                                value="ALLOW"
+                                {% if not policy or policy.action == 'ALLOW' %}checked{% endif %}
+                            >
+
+                            <div class="action-content">
+
+                                <div class="action-icon">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>Allow</strong>
+
+                                    <span>
+                                        Permit the network activity.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="action-option monitor">
+
+                            <input
+                                type="radio"
+                                name="action"
+                                value="MONITOR"
+                                {% if policy.action == 'MONITOR' %}checked{% endif %}
+                            >
+
+                            <div class="action-content">
+
+                                <div class="action-icon">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>Monitor</strong>
+
+                                    <span>
+                                        Observe the activity.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="action-option restrict">
+
+                            <input
+                                type="radio"
+                                name="action"
+                                value="RESTRICT"
+                                {% if policy.action == 'RESTRICT' %}checked{% endif %}
+                            >
+
+                            <div class="action-content">
+
+                                <div class="action-icon">
+
+                                    <i class="fa-solid fa-user-lock"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>Restrict</strong>
+
+                                    <span>
+                                        Limit the network activity.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="action-option block">
+
+                            <input
+                                type="radio"
+                                name="action"
+                                value="BLOCK"
+                                {% if policy.action == 'BLOCK' %}checked{% endif %}
+                            >
+
+                            <div class="action-content">
+
+                                <div class="action-icon">
+
+                                    <i class="fa-solid fa-ban"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>Block</strong>
+
+                                    <span>
+                                        Prevent the network activity.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="action-option isolate">
+
+                            <input
+                                type="radio"
+                                name="action"
+                                value="ISOLATE"
+                                {% if policy.action == 'ISOLATE' %}checked{% endif %}
+                            >
+
+                            <div class="action-content">
+
+                                <div class="action-icon">
+
+                                    <i class="fa-solid fa-link-slash"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>Isolate</strong>
+
+                                    <span>
+                                        Isolate the affected node.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- POLICY PARAMETERS -->
+
+                <div class="form-section">
+
+                    <div class="section-title">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <h4>Policy Parameters</h4>
+
+                            <p>
+                                Configure optimization values used
+                                during adaptive decision making.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- PRIORITY -->
+
+                        <div class="form-group">
+
+                            <label for="priority">
+
+                                Priority
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-ranking-star"></i>
+
+                                <input
+                                    type="number"
+                                    id="priority"
+                                    name="priority"
+                                    min="1"
+                                    step="1"
+                                    placeholder="1"
+                                    value="{% if policy %}{{ policy.priority }}{% else %}1{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Lower number means higher priority.
+                            </small>
+
+                        </div>
+
+
+                        <!-- PROTECTION -->
+
+                        <div class="form-group">
+
+                            <label for="protection_score">
+
+                                Protection Score
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-shield-heart"></i>
+
+                                <input
+                                    type="number"
+                                    id="protection_score"
+                                    name="protection_score"
+                                    min="0"
+                                    max="1"
+                                    step="0.01"
+                                    placeholder="0.80"
+                                    value="{% if policy %}{{ policy.protection_score }}{% else %}0.50{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Value between 0.00 and 1.00.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ENFORCEMENT COST -->
+
+                        <div class="form-group">
+
+                            <label for="enforcement_cost">
+
+                                Enforcement Cost
+
+                                <span>*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-coins"></i>
+
+                                <input
+                                    type="number"
+                                    id="enforcement_cost"
+                                    name="enforcement_cost"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="1.00"
+                                    value="{% if policy %}{{ policy.enforcement_cost }}{% else %}1.00{% endif %}"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Cost associated with enforcing this policy.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ENABLED -->
+
+                        <div class="form-group">
+
+                            <label for="enabled">
+
+                                Policy Status
+
+                            </label>
+
+                            <div class="status-toggle">
+
+                                <input
+                                    type="checkbox"
+                                    id="enabled"
+                                    name="enabled"
+                                    {% if not policy or policy.enabled %}checked{% endif %}
+                                >
+
+                                <label for="enabled">
+
+                                    <span class="toggle-slider"></span>
+
+                                    <span class="toggle-text">
+                                        Policy Enabled
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <small>
+                                Disabled policies will not be available
+                                for policy selection.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION BOX -->
+
+                <div class="policy-info">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Adaptive Decision Integration
+                        </strong>
+
+                        <p>
+                            Protection score and enforcement cost
+                            will later be used by the Max-Sum
+                            optimization process when selecting
+                            an appropriate security policy.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button type="button"
+                            class="cancel-button"
+                            onclick="openPolicyList()">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="save-button">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        {% if policy %}
+                            Update Policy
+                        {% else %}
+                            Save Security Policy
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Adaptive Security Policy Engine
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+<script>
+
+function openPolicyList() {
+    window.location.href = "{% url 'policy_list' %}";
+}
+
+</script>
+
+
+</body>
+
+</html>

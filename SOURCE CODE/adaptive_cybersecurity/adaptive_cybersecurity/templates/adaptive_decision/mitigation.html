@@ -1,0 +1,312 @@
+{% extends 'adaptive_decision/base.html' %}
+{% load static %}
+
+{% block title %}Mitigation | Adaptive Decision{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/adaptive_decision/mitigation.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="top-header">
+
+    <div>
+        <span class="eyebrow">RESPONSE ENGINE</span>
+
+        <h1>Mitigation</h1>
+
+        <p>
+            Execute the selected cybersecurity response
+            in a controlled simulation.
+        </p>
+    </div>
+
+    <div class="engine-status">
+
+        <span class="status-dot"></span>
+
+        SIMULATION READY
+
+    </div>
+
+</div>
+
+
+<section class="info-card">
+
+    <div class="info-icon">
+        <i class="fas fa-circle-info"></i>
+    </div>
+
+    <div>
+
+        <h2>Academic Mitigation Simulation</h2>
+
+        <p>
+            This prototype does not modify a real network,
+            firewall, server, or device. It records and
+            demonstrates what mitigation action the decision
+            engine would apply.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="summary-grid">
+
+    <div class="summary-card">
+
+        <span>Threat ID</span>
+
+        <strong>
+            {{ selected_threat.threat_id }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <span>Node</span>
+
+        <strong>
+            {{ selected_threat.node.node_id }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <span>Risk Score</span>
+
+        <strong>
+            {{ selected_threat.risk_score|floatformat:3 }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card highlight">
+
+        <span>Risk Level</span>
+
+        <strong>
+            {{ selected_threat.risk_level }}
+        </strong>
+
+    </div>
+
+</section>
+
+
+<section class="decision-card">
+
+    <div class="decision-icon">
+
+        <i class="fas fa-crosshairs"></i>
+
+    </div>
+
+
+    <div class="decision-content">
+
+        <span>
+            FINAL SELECTED POLICY
+        </span>
+
+        <h2>
+            {{ selected_policy.policy_name }}
+        </h2>
+
+
+        <div class="action-box">
+
+            <span>
+                SECURITY ACTION
+            </span>
+
+            <strong>
+                {{ selected_policy.action }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="result-card">
+
+    <div class="result-icon">
+
+        <i class="fas fa-shield"></i>
+
+    </div>
+
+
+    <div>
+
+        <span>
+            MITIGATION PLAN
+        </span>
+
+        <h2>
+            What will happen?
+        </h2>
+
+        <p>
+            {{ mitigation_result }}
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="execute-panel">
+
+    <div>
+
+        <span>
+            FINAL RESPONSE
+        </span>
+
+        <h2>
+            Execute Mitigation
+        </h2>
+
+        <p>
+            Click below to record the mitigation as
+            completed in the academic simulation.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="execute-button">
+
+            <i class="fas fa-check-circle"></i>
+
+            Execute Mitigation
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="flow-card">
+
+    <div class="flow-step">
+
+        <div>1</div>
+
+        <span>
+            Threat
+        </span>
+
+    </div>
+
+
+    <i class="fas fa-arrow-right"></i>
+
+
+    <div class="flow-step">
+
+        <div>2</div>
+
+        <span>
+            Policy
+        </span>
+
+    </div>
+
+
+    <i class="fas fa-arrow-right"></i>
+
+
+    <div class="flow-step active">
+
+        <div>3</div>
+
+        <span>
+            Mitigation
+        </span>
+
+    </div>
+
+
+    <i class="fas fa-arrow-right"></i>
+
+
+    <div class="flow-step">
+
+        <div>4</div>
+
+        <span>
+            History
+        </span>
+
+    </div>
+
+</section>
+
+
+<section class="next-stage">
+
+    <div>
+
+        <span>
+            NEXT STAGE
+        </span>
+
+        <h2>
+            Decision History
+        </h2>
+
+        <p>
+            After mitigation is completed, the decision
+            and mitigation result are recorded in the
+            decision history.
+        </p>
+
+    </div>
+
+
+    <button type="button"
+            class="secondary-button"
+            onclick="openDecisionHistory()">
+
+        View Decision History
+
+        <i class="fas fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+<footer>
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        Academic Prototype
+    </span>
+
+</footer>
+
+{% endblock %}

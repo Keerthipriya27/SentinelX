@@ -1,0 +1,1384 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Adaptive Cybersecurity</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_dashboard.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     MOBILE HEADER
+===================================================== -->
+
+<header class="mobile-header">
+
+    <div class="mobile-brand">
+
+        <div class="mobile-brand-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+
+            <strong>
+                Adaptive
+            </strong>
+
+            <span>
+                Cybersecurity
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button type="button"
+            class="mobile-menu"
+            onclick="toggleSidebar()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar"
+       id="sidebar">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+
+        <div>
+
+            <h2>
+                Adaptive
+            </h2>
+
+            <span>
+                Cybersecurity
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ADMIN PROFILE -->
+
+    <div class="admin-profile">
+
+        <div class="profile-icon">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <strong>
+                {{ username }}
+            </strong>
+
+            <span>
+
+                <i class="fa-solid fa-circle"></i>
+
+                Administrator
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ENGINE STATUS -->
+
+    <div class="engine-status-card">
+
+        <div class="engine-status-icon">
+
+            <i class="fa-solid fa-server"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                SYSTEM STATUS
+            </span>
+
+            <strong>
+                Operational
+            </strong>
+
+        </div>
+
+
+        <div class="engine-dot"></div>
+
+    </div>
+
+
+
+    <!-- MENU -->
+
+    <nav class="sidebar-menu">
+
+
+        <p class="menu-title">
+            MAIN MENU
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <button type="button"
+                class="menu-item active"
+                onclick="openDashboard()">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </button>
+
+
+        <!-- NETWORK -->
+
+        <button type="button"
+                class="menu-item"
+                onclick="openNetworkNodes()">
+
+            <i class="fa-solid fa-network-wired"></i>
+
+            <span>
+                Network Nodes
+            </span>
+
+        </button>
+
+
+        <!-- POLICIES -->
+
+        <button type="button"
+                class="menu-item"
+                onclick="openPolicies()">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>
+                Security Policies
+            </span>
+
+        </button>
+
+
+
+
+
+    </nav>
+
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-bottom">
+
+        <button type="button"
+                class="logout-btn"
+                onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </button>
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- =====================================================
+     SIDEBAR OVERLAY
+===================================================== -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     onclick="closeSidebar()">
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="topbar">
+
+
+        <div class="page-heading">
+
+            <span>
+                ADMINISTRATION
+            </span>
+
+            <h1>
+                Security Dashboard
+            </h1>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <span>
+                    System Online
+                </span>
+
+            </div>
+
+
+            <button type="button"
+                    class="notification"
+                    onclick="openThreats()">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-count">
+                    {{ detected_threats }}
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         DASHBOARD CONTENT
+    ================================================== -->
+
+    <section class="dashboard-content">
+
+
+        <!-- =================================================
+             WELCOME
+        ================================================== -->
+
+        <section class="welcome-section">
+
+
+            <div class="welcome-content">
+
+                <p class="welcome-label">
+                    SECURITY CONTROL CENTER
+                </p>
+
+                <h2>
+                    Welcome back, {{ username }}
+                </h2>
+
+                <p>
+                    Monitor your network infrastructure,
+                    manage security policies, review threats
+                    and control cybersecurity operations from
+                    one centralized administration panel.
+                </p>
+
+
+                <div class="welcome-actions">
+
+                    <button type="button"
+                            class="welcome-primary"
+                            onclick="openAdaptiveDashboard()">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Open Adaptive Security
+
+                    </button>
+
+
+                    <button type="button"
+                            class="welcome-secondary"
+                            onclick="openNetworkNodes()">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                        Manage Nodes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="security-badge">
+
+
+                <div class="badge-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        SECURITY STATUS
+                    </span>
+
+                    <strong>
+                        Protected
+                    </strong>
+
+                    <small>
+                        Administration active
+                    </small>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LIVE STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL NODES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                </div>
+
+
+                <div class="stat-info">
+
+                    <span>
+                        TOTAL NODES
+                    </span>
+
+                    <h3>
+                        {{ total_nodes }}
+                    </h3>
+
+                    <small>
+                        Registered network devices
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-link"
+                        onclick="openNetworkNodes()">
+
+                    View →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ACTIVE POLICIES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-shield"></i>
+
+                </div>
+
+
+                <div class="stat-info">
+
+                    <span>
+                        ACTIVE POLICIES
+                    </span>
+
+                    <h3>
+                        {{ active_policies }}
+                    </h3>
+
+                    <small>
+                        Enabled security policies
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-link"
+                        onclick="openPolicies()">
+
+                    View →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- DETECTED THREATS -->
+
+            <div class="stat-card threat-stat">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+
+                <div class="stat-info">
+
+                    <span>
+                        DETECTED THREATS
+                    </span>
+
+                    <h3>
+                        {{ detected_threats }}
+                    </h3>
+
+                    <small>
+                        Security events detected
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-link warning-link"
+                        onclick="openThreats()">
+
+                    Review →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- MITIGATED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div class="stat-info">
+
+                    <span>
+                        MITIGATED THREATS
+                    </span>
+
+                    <h3>
+                        {{ mitigated_threats }}
+                    </h3>
+
+                    <small>
+                        Resolved security events
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-link"
+                        onclick="openThreats()">
+
+                    View →
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             DASHBOARD GRID
+        ================================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- NETWORK OVERVIEW -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            INFRASTRUCTURE
+                        </span>
+
+                        <h3>
+                            Network Overview
+                        </h3>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="card-action"
+                            onclick="openNetworkNodes()">
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                        View Nodes
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="network-overview">
+
+
+                    <div class="network-visual">
+
+                        <div class="network-ring">
+
+                            <i class="fa-solid fa-network-wired"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="network-summary">
+
+                        <span>
+                            REGISTERED DEVICES
+                        </span>
+
+                        <strong>
+                            {{ total_nodes }}
+                        </strong>
+
+                        <p>
+                            Network nodes currently registered
+                            in the cybersecurity system.
+                        </p>
+
+
+                        <button type="button"
+                                class="primary-btn"
+                                onclick="openNetworkNodes()">
+
+                            <i class="fa-solid fa-network-wired"></i>
+
+                            Manage Network Nodes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overview-footer">
+
+
+                    <div>
+
+                        <span class="footer-dot active"></span>
+
+                        <span>
+                            Active infrastructure
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ total_nodes }}
+                        </strong>
+
+                        total nodes
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SECURITY POLICIES -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            POLICY ENGINE
+                        </span>
+
+                        <h3>
+                            Security Policies
+                        </h3>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="view-all"
+                            onclick="openPolicies()">
+
+                        View All
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="policy-list">
+
+
+                    <div class="policy-row">
+
+                        <div class="policy-icon allow">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+
+                        <div class="policy-info">
+
+                            <strong>
+                                Allow Trusted Traffic
+                            </strong>
+
+                            <span>
+                                Permit trusted network traffic
+                            </span>
+
+                        </div>
+
+
+                        <span class="policy-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="policy-row">
+
+                        <div class="policy-icon monitor">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </div>
+
+
+                        <div class="policy-info">
+
+                            <strong>
+                                Monitor Suspicious Activity
+                            </strong>
+
+                            <span>
+                                Monitor potentially harmful traffic
+                            </span>
+
+                        </div>
+
+
+                        <span class="policy-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="policy-row">
+
+                        <div class="policy-icon restrict">
+
+                            <i class="fa-solid fa-filter"></i>
+
+                        </div>
+
+
+                        <div class="policy-info">
+
+                            <strong>
+                                Restrict Medium Risk
+                            </strong>
+
+                            <span>
+                                Limit medium-risk network activity
+                            </span>
+
+                        </div>
+
+
+                        <span class="policy-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="policy-row">
+
+                        <div class="policy-icon block">
+
+                            <i class="fa-solid fa-ban"></i>
+
+                        </div>
+
+
+                        <div class="policy-info">
+
+                            <strong>
+                                Block High Risk Traffic
+                            </strong>
+
+                            <span>
+                                Block high-risk network activity
+                            </span>
+
+                        </div>
+
+
+                        <span class="policy-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="policy-summary">
+
+                        <div>
+
+                            <strong>
+                                {{ active_policies }}
+                            </strong>
+
+                            <span>
+                                active policies available
+                            </span>
+
+                        </div>
+
+
+                        <button type="button"
+                                onclick="openPolicies()">
+
+                            Manage Policies
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             SECURITY ACTIVITY
+        ================================================== -->
+
+        <section class="security-overview-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        SECURITY OPERATIONS
+                    </span>
+
+                    <h3>
+                        Security Activity Overview
+                    </h3>
+
+                </div>
+
+
+                <button type="button"
+                        class="card-action"
+                        onclick="openThreats()">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Open Threat Monitoring
+
+                </button>
+
+            </div>
+
+
+
+            <div class="security-metrics">
+
+
+                <button type="button"
+                        class="security-metric"
+                        onclick="openThreats()">
+
+                    <div class="metric-icon orange">
+
+                        <i class="fa-solid fa-radar"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DETECTED THREATS
+                        </span>
+
+                        <strong>
+                            {{ detected_threats }}
+                        </strong>
+
+                        <small>
+                            Open monitoring
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+
+                <button type="button"
+                        class="security-metric"
+                        onclick="openThreats()">
+
+                    <div class="metric-icon purple">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            MITIGATED
+                        </span>
+
+                        <strong>
+                            {{ mitigated_threats }}
+                        </strong>
+
+                        <small>
+                            Resolved events
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+
+                <button type="button"
+                        class="security-metric"
+                        onclick="openDecisionHistory()">
+
+                    <div class="metric-icon blue">
+
+                        <i class="fa-solid fa-file-shield"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DECISION LOGS
+                        </span>
+
+                        <strong>
+                            VIEW
+                        </strong>
+
+                        <small>
+                            Review adaptive decisions
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+
+                <button type="button"
+                        class="security-metric"
+                        onclick="openAdaptiveDashboard()">
+
+                    <div class="metric-icon green">
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            ADAPTIVE ENGINE
+                        </span>
+
+                        <strong>
+                            OPEN
+                        </strong>
+
+                        <small>
+                            Decision framework
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ARCHITECTURE
+        ================================================== -->
+
+        <section class="dashboard-card architecture-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        SYSTEM ARCHITECTURE
+                    </span>
+
+                    <h3>
+                        Adaptive Security Workflow
+                    </h3>
+
+                </div>
+
+
+                <span class="architecture-badge">
+                    END-TO-END FLOW
+                </span>
+
+            </div>
+
+
+
+            <div class="architecture-flow">
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openNetworkNodes()">
+
+                    <div class="architecture-icon blue-bg">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                    </div>
+
+                    <strong>
+                        Network
+                    </strong>
+
+                    <span>
+                        Nodes
+                    </span>
+
+                </button>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openThreats()">
+
+                    <div class="architecture-icon orange-bg">
+
+                        <i class="fa-solid fa-radar"></i>
+
+                    </div>
+
+                    <strong>
+                        Threat
+                    </strong>
+
+                    <span>
+                        Monitoring
+                    </span>
+
+                </button>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openAdaptiveDashboard()">
+
+                    <div class="architecture-icon purple-bg">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </div>
+
+                    <strong>
+                        Belief
+                    </strong>
+
+                    <span>
+                        Propagation
+                    </span>
+
+                </button>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openAdaptiveDashboard()">
+
+                    <div class="architecture-icon green-bg">
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                    </div>
+
+                    <strong>
+                        Max-Sum
+                    </strong>
+
+                    <span>
+                        Optimization
+                    </span>
+
+                </button>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openAdaptiveDashboard()">
+
+                    <div class="architecture-icon red-bg">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <strong>
+                        Policy
+                    </strong>
+
+                    <span>
+                        Mitigation
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer class="dashboard-footer">
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Administrative Control Center
+        </span>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+function openDashboard() {
+
+    window.location.href =
+        "{% url 'admin_dashboard' %}";
+
+}
+
+
+function openNetworkNodes() {
+
+    window.location.href =
+        "{% url 'node_list' %}";
+
+}
+
+
+function openAddNode() {
+
+    window.location.href =
+        "{% url 'add_node' %}";
+
+}
+
+
+function openPolicies() {
+
+    window.location.href =
+        "{% url 'policy_list' %}";
+
+}
+
+
+function openThreats() {
+
+    window.location.href =
+        "{% url 'threat_list' %}";
+
+}
+
+
+function openDecisionHistory() {
+
+    window.location.href =
+        "{% url 'decision_history' %}";
+
+}
+
+
+function openAdaptiveDashboard() {
+
+    window.location.href =
+        "{% url 'decision_login' %}";
+
+}
+
+
+function logout() {
+
+    window.location.href =
+        "{% url 'admin_logout' %}";
+
+}
+
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("sidebarOverlay");
+
+    sidebar.classList.toggle("open");
+
+    overlay.classList.toggle("visible");
+
+}
+
+
+function closeSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("sidebarOverlay");
+
+    sidebar.classList.remove("open");
+
+    overlay.classList.remove("visible");
+
+}
+
+
+document.querySelectorAll(".menu-item").forEach(
+    function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                if (window.innerWidth <= 900) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        if (window.innerWidth > 900) {
+
+            closeSidebar();
+
+        }
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

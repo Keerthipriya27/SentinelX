@@ -1,0 +1,542 @@
+{% extends 'adaptive_decision/base.html' %}
+{% load static %}
+
+{% block title %}Policy Selection | Adaptive Decision{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/adaptive_decision/policy_selection.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="top-header">
+
+    <div>
+        <span class="eyebrow">ADAPTIVE DECISION ENGINE</span>
+
+        <h1>Policy Selection</h1>
+
+        <p>
+            Convert the optimized result into a final security policy.
+        </p>
+    </div>
+
+    <div class="engine-status">
+        <span class="status-dot"></span>
+        ENGINE ACTIVE
+    </div>
+
+</div>
+
+
+<section class="info-card">
+
+    <div class="info-icon">
+        <i class="fas fa-file-shield"></i>
+    </div>
+
+    <div>
+        <h2>Final Policy Decision</h2>
+
+        <p>
+            The system uses the final network belief,
+            current threat level and available security
+            policies to identify the appropriate security response.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">INPUT</span>
+
+            <h2>Select Active Threat</h2>
+        </div>
+
+    </div>
+
+
+    {% if active_threats %}
+
+        <div class="selector-row">
+
+            <select id="threatSelect">
+
+                {% for threat in active_threats %}
+
+                    <option value="{{ threat.id }}"
+                        {% if selected_threat and selected_threat.id == threat.id %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ threat.threat_id }} -
+                        {{ threat.node.node_id }} -
+                        {{ threat.threat_type }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <button type="button"
+                    class="primary-button"
+                    onclick="runPolicySelection()">
+
+                <i class="fas fa-check-double"></i>
+
+                Run Policy Selection
+
+            </button>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <i class="fas fa-triangle-exclamation"></i>
+
+            <h3>No Active Threats</h3>
+
+            <p>
+                Add an active threat in Threat Monitoring
+                before running Policy Selection.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+{% if selected_threat %}
+
+<section class="summary-grid">
+
+    <div class="summary-card">
+
+        <span>Threat ID</span>
+
+        <strong>
+            {{ selected_threat.threat_id }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <span>Node</span>
+
+        <strong>
+            {{ selected_threat.node.node_id }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <span>Combined Belief</span>
+
+        <strong>
+            {{ combined_belief|floatformat:3 }}
+        </strong>
+
+    </div>
+
+
+    <div class="summary-card highlight">
+
+        <span>Risk Level</span>
+
+        <strong>
+            {{ risk_level }}
+        </strong>
+
+    </div>
+
+</section>
+
+
+<section class="pipeline">
+
+    <div class="pipeline-step">
+
+        <div class="pipeline-icon">
+            <i class="fas fa-triangle-exclamation"></i>
+        </div>
+
+        <span>Threat</span>
+
+        <strong>
+            {{ selected_threat.threat_type }}
+        </strong>
+
+    </div>
+
+
+    <div class="arrow">
+        <i class="fas fa-arrow-right"></i>
+    </div>
+
+
+    <div class="pipeline-step">
+
+        <div class="pipeline-icon">
+            <i class="fas fa-brain"></i>
+        </div>
+
+        <span>Network Belief</span>
+
+        <strong>
+            {{ combined_belief|floatformat:3 }}
+        </strong>
+
+    </div>
+
+
+    <div class="arrow">
+        <i class="fas fa-arrow-right"></i>
+    </div>
+
+
+    <div class="pipeline-step">
+
+        <div class="pipeline-icon">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <span>Risk Level</span>
+
+        <strong>
+            {{ risk_level }}
+        </strong>
+
+    </div>
+
+
+    <div class="arrow">
+        <i class="fas fa-arrow-right"></i>
+    </div>
+
+
+    <div class="pipeline-step">
+
+        <div class="pipeline-icon">
+            <i class="fas fa-shield"></i>
+        </div>
+
+        <span>Policy</span>
+
+        <strong>
+
+            {% if selected_policy %}
+                {{ selected_policy.action }}
+            {% else %}
+                NOT SELECTED
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+</section>
+
+
+{% if selected_policy %}
+
+<section class="decision-result">
+
+    <div class="result-icon">
+        <i class="fas fa-bullseye"></i>
+    </div>
+
+
+    <div class="result-content">
+
+        <span>FINAL POLICY</span>
+
+        <h2>
+            {{ selected_policy.policy_name }}
+        </h2>
+
+
+        <div class="action-row">
+
+            <div class="action-item">
+
+                <span>SECURITY ACTION</span>
+
+                <strong class="action-badge">
+                    {{ selected_policy.action }}
+                </strong>
+
+            </div>
+
+
+            <div class="action-item">
+
+                <span>PRIORITY</span>
+
+                <strong>
+                    {{ selected_policy.priority }}
+                </strong>
+
+            </div>
+
+
+            <div class="action-item">
+
+                <span>PROTECTION</span>
+
+                <strong>
+                    {{ selected_policy.protection_score|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+            <div class="action-item">
+
+                <span>ENFORCEMENT COST</span>
+
+                <strong>
+                    {{ selected_policy.enforcement_cost|floatformat:2 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="explanation">
+
+    <div class="explanation-icon">
+        <i class="fas fa-lightbulb"></i>
+    </div>
+
+
+    <div>
+
+        <h2>Decision Explanation</h2>
+
+        <p>
+            {{ decision_reason }}
+        </p>
+
+
+        <div class="reason-details">
+
+            <div class="reason-item">
+
+                <span>Threat Risk</span>
+
+                <strong>
+                    {{ selected_threat.risk_score|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="reason-item">
+
+                <span>Network Belief</span>
+
+                <strong>
+                    {{ combined_belief|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="reason-item">
+
+                <span>Risk Level</span>
+
+                <strong>
+                    {{ risk_level }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="mitigation-card">
+
+    <div class="mitigation-icon">
+
+        <i class="fas fa-shield-virus"></i>
+
+    </div>
+
+
+    <div class="mitigation-content">
+
+        <span>NEXT ACTION</span>
+
+        <h2>Proceed to Mitigation</h2>
+
+        <p>
+            The selected security policy is ready.
+            Continue to the Mitigation stage to simulate
+            the final security response and record the result.
+        </p>
+
+    </div>
+
+
+    <button type="button"
+            class="mitigation-button"
+            onclick="openSelectedMitigation()">
+
+        <i class="fas fa-arrow-right"></i>
+
+        Proceed to Mitigation
+
+    </button>
+
+</section>
+
+
+{% else %}
+
+<section class="no-policy-card">
+
+    <div class="no-policy-icon">
+
+        <i class="fas fa-file-circle-xmark"></i>
+
+    </div>
+
+
+    <div>
+
+        <h2>No Policy Selected</h2>
+
+        <p>
+            Run Policy Selection to calculate and display
+            the final security policy.
+        </p>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<section class="next-stage">
+
+    <div>
+
+        <span>WORKFLOW</span>
+
+        <h2>
+            Policy Selection → Mitigation → History
+        </h2>
+
+        <p>
+            After the policy is selected, the system proceeds
+            to the mitigation simulation and then records the
+            completed decision.
+        </p>
+
+    </div>
+
+
+    {% if selected_policy %}
+
+        <button type="button"
+                class="secondary-button"
+                onclick="openSelectedMitigation()">
+
+            Continue
+
+            <i class="fas fa-arrow-right"></i>
+
+        </button>
+
+    {% endif %}
+
+</section>
+
+
+{% endif %}
+
+
+<footer>
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        Decentralized Decision Framework
+    </span>
+
+</footer>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+function runPolicySelection() {
+
+    const threatSelect = document.getElementById("threatSelect");
+
+    if (!threatSelect) {
+        return;
+    }
+
+    const threatId = threatSelect.value;
+
+    window.location.href =
+        "{% url 'policy_selection' %}" +
+        "?threat_id=" + threatId;
+}
+
+
+function openSelectedMitigation() {
+
+    {% if selected_threat and selected_policy %}
+
+        window.location.href =
+            "{% url 'mitigation' %}" +
+            "?threat_id={{ selected_threat.id }}" +
+            "&policy_id={{ selected_policy.id }}";
+
+    {% else %}
+
+        alert(
+            "Please select an active threat and run Policy Selection first."
+        );
+
+    {% endif %}
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Adaptive Policy-Oriented Cybersecurity Framework">
+
+    <title>Adaptive Cybersecurity | Secure. Detect. Adapt.</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="container nav-content">
+
+        <a href="/" class="logo">
+
+            <div class="logo-icon">
+                🛡
+            </div>
+
+            <div>
+                <span class="logo-main">Adaptive</span>
+                <span class="logo-sub">Cybersecurity</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#modules">Modules</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-background"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <div class="badge">
+
+                <span class="status-dot"></span>
+
+                Decentralized Threat Mitigation
+
+            </div>
+
+
+            <h1>
+
+                Adaptive Policy-Oriented
+
+                <span>Cybersecurity</span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                A decentralized cybersecurity prototype that monitors
+                network threats, exchanges security information between
+                nodes, and dynamically selects security policies using
+                intelligent message-passing algorithms.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#modules" class="btn btn-primary">
+
+                    Explore System
+
+                    <span>→</span>
+
+                </a>
+
+                <a href="#about" class="btn btn-secondary">
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Security visualization -->
+
+        <div class="security-visual">
+
+            <div class="network-circle">
+
+                <div class="central-node">
+
+                    <div class="shield">
+                        🛡
+                    </div>
+
+                    <span>SECURE</span>
+
+                </div>
+
+
+                <div class="network-node node-1">
+                    <span>01</span>
+                </div>
+
+                <div class="network-node node-2">
+                    <span>02</span>
+                </div>
+
+                <div class="network-node node-3">
+                    <span>03</span>
+                </div>
+
+                <div class="network-node node-4">
+                    <span>04</span>
+                </div>
+
+
+                <div class="connection connection-1"></div>
+                <div class="connection connection-2"></div>
+                <div class="connection connection-3"></div>
+                <div class="connection connection-4"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="container stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">◈</div>
+
+            <div>
+
+                <h3>3</h3>
+
+                <p>Core Modules</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">◇</div>
+
+            <div>
+
+                <h3>2</h3>
+
+                <p>Decision Algorithms</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">⌁</div>
+
+            <div>
+
+                <h3>24/7</h3>
+
+                <p>Threat Monitoring</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">✓</div>
+
+            <div>
+
+                <h3>Adaptive</h3>
+
+                <p>Policy Decisions</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULES ================= -->
+
+<section id="modules" class="modules-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                SYSTEM MODULES
+            </div>
+
+            <h2>
+                One Platform.
+                <span>Three Intelligent Modules.</span>
+            </h2>
+
+            <p>
+
+                Each module performs a specific role in the
+                cybersecurity workflow, from configuration and
+                monitoring to adaptive threat mitigation.
+
+            </p>
+
+        </div>
+
+
+        <div class="module-grid">
+
+
+            <!-- ADMIN -->
+
+            <div class="module-card admin-card">
+
+                <div class="module-top">
+
+                    <div class="module-icon admin-icon">
+                        ⚙
+                    </div>
+
+                    <span class="module-number">
+                        01
+                    </span>
+
+                </div>
+
+
+                <h3>Admin</h3>
+
+                <p>
+
+                    Manage network nodes, configure security
+                    policies and monitor system activities.
+
+                </p>
+
+
+                <ul>
+
+                    <li>Node Management</li>
+
+                    <li>Security Policy Management</li>
+
+                    <li>System Logs</li>
+
+                </ul>
+
+
+                <button type="button"
+                        class="module-button"
+                        onclick="openAdmin()">
+
+                    Admin Login
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- THREAT MONITORING -->
+
+            <div class="module-card threat-card">
+
+                <div class="module-top">
+
+                    <div class="module-icon threat-icon">
+                        ◉
+                    </div>
+
+                    <span class="module-number">
+                        02
+                    </span>
+
+                </div>
+
+
+                <h3>Threat Monitoring</h3>
+
+                <p>
+
+                    Monitor network events, identify threats
+                    and calculate the risk level of affected
+                    nodes.
+
+                </p>
+
+
+                <ul>
+
+                    <li>Threat Detection</li>
+
+                    <li>Risk Analysis</li>
+
+                    <li>Network Status</li>
+
+                </ul>
+
+
+                <button type="button"
+                        class="module-button"
+                        onclick="openThreatMonitoring()">
+
+                    Monitor Login
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- ADAPTIVE DECISION -->
+
+            <div class="module-card decision-card">
+
+                <div class="module-top">
+
+                    <div class="module-icon decision-icon">
+                        ✦
+                    </div>
+
+                    <span class="module-number">
+                        03
+                    </span>
+
+                </div>
+
+
+                <h3>Adaptive Decision</h3>
+
+                <p>
+
+                    Analyze distributed threat information and
+                    select adaptive security policies using
+                    message-passing algorithms.
+
+                </p>
+
+
+                <ul>
+
+                    <li>Belief Propagation</li>
+
+                    <li>Message Passing</li>
+
+                    <li>Max-Sum Optimization</li>
+
+                </ul>
+
+
+                <button type="button"
+                        class="module-button"
+                        onclick="openAdaptiveDecision()">
+
+                    Decision Login
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WORKFLOW ================= -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                HOW IT WORKS
+            </div>
+
+            <h2>
+                From Threat Detection
+                <span>to Adaptive Mitigation</span>
+            </h2>
+
+        </div>
+
+
+        <div class="workflow">
+
+            <div class="workflow-item">
+
+                <div class="workflow-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>Monitor</h3>
+
+                    <p>
+                        Network activity and security events
+                        are monitored.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-item">
+
+                <div class="workflow-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>Estimate</h3>
+
+                    <p>
+                        Threat and risk information is
+                        calculated.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-item">
+
+                <div class="workflow-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>Exchange</h3>
+
+                    <p>
+                        Nodes exchange security information
+                        through message passing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-item">
+
+                <div class="workflow-number">
+                    04
+                </div>
+
+                <div>
+
+                    <h3>Decide</h3>
+
+                    <p>
+                        Max-Sum evaluates possible security
+                        policies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-item">
+
+                <div class="workflow-number">
+                    05
+                </div>
+
+                <div>
+
+                    <h3>Mitigate</h3>
+
+                    <p>
+                        The selected security action is
+                        recorded and applied in the prototype.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="about-section">
+
+    <div class="container about-grid">
+
+        <div>
+
+            <div class="section-label">
+                ABOUT THE PROJECT
+            </div>
+
+            <h2>
+                Decentralized.
+                <span>Adaptive. Policy-Oriented.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="about-text">
+
+            <p>
+
+                The Adaptive Policy-Oriented Cybersecurity framework
+                is an academic prototype designed to demonstrate
+                decentralized threat mitigation in dynamic network
+                environments.
+
+            </p>
+
+            <p>
+
+                The system combines Belief Propagation for distributed
+                threat estimation with the Max-Sum Message Passing
+                algorithm for adaptive security policy selection.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+
+            <strong>
+                Adaptive Cybersecurity
+            </strong>
+
+            <p>
+                Decentralized Framework for Dynamic Threat Mitigation
+            </p>
+
+        </div>
+
+
+        <div>
+
+          
+            <p>
+                Python · Django · MySQL
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+<script>
+
+function openAdmin() {
+
+    window.location.href = "{% url 'admin_login' %}";
+
+}
+
+
+function openThreatMonitoring() {
+
+    window.location.href = "{% url 'threat_login' %}";
+
+}
+
+
+function openAdaptiveDecision() {
+
+    window.location.href = "/adaptive-decision/login/";
+
+}
+
+</script>
+
+</body>
+
+</html>

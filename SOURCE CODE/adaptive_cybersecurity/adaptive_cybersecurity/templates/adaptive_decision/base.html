@@ -1,0 +1,544 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Adaptive Decision | CyberSec
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/adaptive_decision/base.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar"
+           id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                AD
+            </div>
+
+            <div class="brand-text">
+
+                <h2>CYBERSEC</h2>
+
+                <p>Adaptive Decision</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-section-title">
+            MAIN
+        </div>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'decision_dashboard' %}"
+                onclick="openDashboard()">
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </button>
+
+
+        <div class="nav-divider"></div>
+
+
+        <div class="nav-section-title">
+            DECISION ENGINE
+        </div>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'decision_analysis' %}"
+                onclick="openDecisionAnalysis()">
+
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+            <span>
+                Decision Analysis
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'network_topology' %}"
+                onclick="openNetworkTopology()">
+
+            <i class="fa-solid fa-diagram-project"></i>
+
+            <span>
+                Network Topology
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'belief_propagation' %}"
+                onclick="openBeliefPropagation()">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <span>
+                Belief Propagation
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'message_passing' %}"
+                onclick="openMessagePassing()">
+
+            <i class="fa-solid fa-share-nodes"></i>
+
+            <span>
+                Message Passing
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'max_sum' %}"
+                onclick="openMaxSum()">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>
+                Max-Sum Optimization
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'policy_selection' %}"
+                onclick="openPolicySelection()">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>
+                Policy Selection
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'mitigation' %}"
+                onclick="openMitigation()">
+
+            <i class="fa-solid fa-shield-virus"></i>
+
+            <span>
+                Mitigation
+            </span>
+
+        </button>
+
+
+        <div class="nav-divider"></div>
+
+
+        <div class="nav-section-title">
+            RECORDS
+        </div>
+
+
+        <button type="button"
+                class="nav-item"
+                data-route="{% url 'decision_history' %}"
+                onclick="openDecisionHistory()">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>
+                Decision History
+            </span>
+
+        </button>
+
+
+        <div class="sidebar-spacer"></div>
+
+
+        <button type="button"
+                class="nav-item main-page-button"
+                onclick="goHome()">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Main Page
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="nav-item logout"
+                onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </button>
+
+    </aside>
+
+
+    <!-- MOBILE NAVBAR -->
+
+    <header class="mobile-navbar">
+
+        <div class="mobile-brand">
+
+            <div class="mobile-logo">
+                AD
+            </div>
+
+            <div>
+
+                <strong>
+                    CYBERSEC
+                </strong>
+
+                <span>
+                    Adaptive Decision
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button type="button"
+                class="mobile-menu-button"
+                onclick="toggleMobileMenu()"
+                aria-label="Open menu">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </header>
+
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu"
+         id="mobileMenu">
+
+        <button type="button"
+                data-route="{% url 'decision_dashboard' %}"
+                onclick="openDashboard()">
+            Dashboard
+        </button>
+
+        <button type="button"
+                data-route="{% url 'decision_analysis' %}"
+                onclick="openDecisionAnalysis()">
+            Decision Analysis
+        </button>
+
+        <button type="button"
+                data-route="{% url 'network_topology' %}"
+                onclick="openNetworkTopology()">
+            Network Topology
+        </button>
+
+        <button type="button"
+                data-route="{% url 'belief_propagation' %}"
+                onclick="openBeliefPropagation()">
+            Belief Propagation
+        </button>
+
+        <button type="button"
+                data-route="{% url 'message_passing' %}"
+                onclick="openMessagePassing()">
+            Message Passing
+        </button>
+
+        <button type="button"
+                data-route="{% url 'max_sum' %}"
+                onclick="openMaxSum()">
+            Max-Sum Optimization
+        </button>
+
+        <button type="button"
+                data-route="{% url 'policy_selection' %}"
+                onclick="openPolicySelection()">
+            Policy Selection
+        </button>
+
+        <button type="button"
+                data-route="{% url 'mitigation' %}"
+                onclick="openMitigation()">
+            Mitigation
+        </button>
+
+        <button type="button"
+                data-route="{% url 'decision_history' %}"
+                onclick="openDecisionHistory()">
+            Decision History
+        </button>
+
+        <button type="button"
+                onclick="goHome()">
+            Main Page
+        </button>
+
+        <button type="button"
+                class="mobile-logout"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- RIGHT CONTENT AREA -->
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+<script>
+
+function normalizePath(path) {
+
+    if (!path.endsWith("/")) {
+        path += "/";
+    }
+
+    return path;
+}
+
+
+function setActiveNavigation() {
+
+    const currentPath =
+        normalizePath(window.location.pathname);
+
+    const navItems =
+        document.querySelectorAll(
+            ".nav-item[data-route], " +
+            ".mobile-menu button[data-route]"
+        );
+
+    navItems.forEach(function(item) {
+
+        const route =
+            normalizePath(
+                new URL(
+                    item.getAttribute("data-route"),
+                    window.location.origin
+                ).pathname
+            );
+
+        if (route === currentPath) {
+            item.classList.add("active");
+        }
+
+    });
+
+}
+
+
+function closeMobileMenu() {
+
+    const menu =
+        document.getElementById("mobileMenu");
+
+    if (menu) {
+        menu.classList.remove("show");
+    }
+
+}
+
+
+function toggleMobileMenu() {
+
+    const menu =
+        document.getElementById("mobileMenu");
+
+    menu.classList.toggle("show");
+
+}
+
+
+function openDashboard() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'decision_dashboard' %}";
+
+}
+
+
+function openDecisionAnalysis() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'decision_analysis' %}";
+
+}
+
+
+function openNetworkTopology() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'network_topology' %}";
+
+}
+
+
+function openBeliefPropagation() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'belief_propagation' %}";
+
+}
+
+
+function openMessagePassing() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'message_passing' %}";
+
+}
+
+
+function openMaxSum() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'max_sum' %}";
+
+}
+
+
+function openPolicySelection() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'policy_selection' %}";
+
+}
+
+
+function openMitigation() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'mitigation' %}";
+
+}
+
+
+function openDecisionHistory() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'decision_history' %}";
+
+}
+
+
+function goHome() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'index' %}";
+
+}
+
+
+function logout() {
+
+    closeMobileMenu();
+
+    window.location.href =
+        "{% url 'decision_logout' %}";
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    setActiveNavigation
+);
+
+</script>
+
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+
+</html>

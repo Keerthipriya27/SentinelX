@@ -1,0 +1,730 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Network Nodes | Threat Monitoring
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/node_list.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-radar"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    ADAPTIVE
+                </strong>
+
+                <span>
+                    CYBERSECURITY
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="module-title">
+            THREAT MONITORING
+        </div>
+
+
+        <div class="sidebar-menu">
+
+
+            <button type="button"
+                    class="menu-item"
+                    onclick="openDashboard()">
+
+                <i class="fa-solid fa-gauge-high"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="menu-item active"
+                    onclick="openNodes()">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+                <span>
+                    View Nodes
+                </span>
+
+            </button>
+            <button type="button"
+                    class="menu-item"
+                    onclick="openAddThreat()">
+
+                <i class="fa-solid fa-plus"></i>
+
+                <span>
+                    Add Threat
+                </span>
+
+            </button>
+            
+            <button type="button"
+                    class="menu-item"
+                    onclick="openThreats()">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <span>
+                    View Threats
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="menu-item"
+                    onclick="openRiskAnalysis()">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>
+                    Risk Analysis
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="menu-item"
+                    onclick="openThreatHistory()">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>
+                    Threat History
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="menu-item"
+                    onclick="openNetworkStatus()">
+
+                <i class="fa-solid fa-server"></i>
+
+                <span>
+                    Network Status
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <button type="button"
+                    class="logout-button"
+                    onclick="logout()">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+
+            <div>
+
+                <span class="page-label">
+                    NETWORK MONITORING
+                </span>
+
+                <h1>
+                    Network Nodes
+                </h1>
+
+            </div>
+
+
+            <div class="user-info">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <span>
+                    {{ username }}
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+
+
+            <div>
+
+                <span>
+                    CONNECTED INFRASTRUCTURE
+                </span>
+
+                <h2>
+                    Monitored Network Nodes
+                </h2>
+
+                <p>
+                    View the network nodes registered by the
+                    Admin module and monitor their current
+                    configuration and status.
+                </p>
+
+            </div>
+
+
+            <div class="node-icon">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon total">
+
+                    <i class="fa-solid fa-server"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        TOTAL NODES
+                    </span>
+
+                    <strong>
+                        {{ nodes|length }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon active">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        ACTIVE
+                    </span>
+
+                    <strong id="activeCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon inactive">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        INACTIVE
+                    </span>
+
+                    <strong id="inactiveCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- NODE TABLE -->
+
+        <section class="node-card">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+                    <span>
+                        NETWORK INVENTORY
+                    </span>
+
+                    <h3>
+                        Registered Nodes
+                    </h3>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="nodeSearch"
+                        placeholder="Search nodes..."
+                        onkeyup="searchNodes()"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            {% if nodes %}
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Node ID
+                            </th>
+
+                            <th>
+                                Node Name
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                IP Address
+                            </th>
+
+                            <th>
+                                Trust Score
+                            </th>
+
+                            <th>
+                                Vulnerability
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="nodeTable">
+
+
+                    {% for node in nodes %}
+
+                        <tr>
+
+
+                            <td>
+
+                                <span class="node-id">
+                                    {{ node.node_id }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <strong class="node-name">
+                                    {{ node.node_name }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="type-badge">
+
+                                    {% if node.node_type == 'SERVER' %}
+
+                                        <i class="fa-solid fa-server"></i>
+
+                                    {% elif node.node_type == 'ROUTER' %}
+
+                                        <i class="fa-solid fa-router"></i>
+
+                                    {% elif node.node_type == 'IOT' %}
+
+                                        <i class="fa-solid fa-microchip"></i>
+
+                                    {% elif node.node_type == 'DATABASE' %}
+
+                                        <i class="fa-solid fa-database"></i>
+
+                                    {% else %}
+
+                                        <i class="fa-solid fa-desktop"></i>
+
+                                    {% endif %}
+
+                                    {{ node.get_node_type_display }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="ip-address">
+                                    {{ node.ip_address }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="score">
+
+                                    <span>
+                                        {{ node.trust_score|floatformat:2 }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="score vulnerability">
+
+                                    <span>
+                                        {{ node.vulnerability_score|floatformat:2 }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if node.status == 'ACTIVE' %}
+
+                                    <span class="status active-status">
+
+                                        <span></span>
+
+                                        Active
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status inactive-status">
+
+                                        <span></span>
+
+                                        Inactive
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                </div>
+
+                <h3>
+                    No Network Nodes
+                </h3>
+
+                <p>
+                    No nodes have been registered by the
+                    Admin module yet.
+                </p>
+
+                <button type="button"
+                        onclick="openDashboard()">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Dashboard
+
+                </button>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<script>
+
+
+function openDashboard() {
+
+    window.location.href =
+        "{% url 'threat_monitoring_dashboard' %}";
+
+}
+
+
+function openNodes() {
+
+    window.location.href =
+        "{% url 'threat_nodes' %}";
+
+}
+
+
+function openThreats() {
+
+    window.location.href =
+        "{% url 'threat_list' %}";
+
+}
+
+
+function openAddThreat() {
+
+    window.location.href =
+        "{% url 'add_threat' %}";
+
+}
+
+
+function openRiskAnalysis() {
+
+    window.location.href =
+        "{% url 'risk_analysis' %}";
+
+}
+
+
+function openThreatHistory() {
+
+    window.location.href =
+        "{% url 'threat_history' %}";
+
+}
+
+
+function openNetworkStatus() {
+
+    window.location.href =
+        "{% url 'network_status' %}";
+
+}
+
+
+function logout() {
+
+    window.location.href =
+        "{% url 'threat_logout' %}";
+
+}
+
+
+/* SEARCH */
+
+function searchNodes() {
+
+    const input =
+        document.getElementById("nodeSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#nodeTable tr"
+        );
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        if (text.includes(filter)) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* NODE STATUS COUNTS */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const rows =
+            document.querySelectorAll(
+                "#nodeTable tr"
+            );
+
+        let active = 0;
+        let inactive = 0;
+
+        rows.forEach(function(row) {
+
+            const text =
+                row.textContent.toLowerCase();
+
+            if (text.includes("active")) {
+                active++;
+            }
+
+            if (text.includes("inactive")) {
+                inactive++;
+            }
+
+        });
+
+        document.getElementById(
+            "activeCount"
+        ).textContent = active;
+
+        document.getElementById(
+            "inactiveCount"
+        ).textContent = inactive;
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

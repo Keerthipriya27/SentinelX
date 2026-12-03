@@ -1,0 +1,841 @@
+{% extends 'adaptive_decision/base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+    Network Topology | CyberSec
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/adaptive_decision/network_topology.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- PAGE HEADER -->
+
+<div class="top-bar">
+
+    <div>
+
+        <div class="page-label">
+            NETWORK STRUCTURE
+        </div>
+
+        <h1>
+            Network Topology
+        </h1>
+
+        <p>
+            Define connections and neighboring relationships
+            between network nodes.
+        </p>
+
+    </div>
+
+
+    <div class="user-area">
+
+        <span>
+            Logged in as
+        </span>
+
+        <strong>
+            {{ username }}
+        </strong>
+
+    </div>
+
+</div>
+
+
+
+<!-- INFORMATION -->
+
+<section class="info-banner">
+
+    <div class="info-icon">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+    </div>
+
+
+    <div>
+
+        <span class="section-label">
+            WHY NETWORK TOPOLOGY?
+        </span>
+
+        <h2>
+            Build the distributed communication structure
+        </h2>
+
+        <p>
+            The Adaptive Decision engine uses neighboring
+            nodes to exchange threat information. These
+            connections will later be used by Belief
+            Propagation and Message Passing.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- STATISTICS -->
+
+<section class="stats-grid">
+
+
+    <!-- ACTIVE NODES -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-server"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                ACTIVE NODES
+            </span>
+
+            <strong>
+                {{ nodes|length }}
+            </strong>
+
+            <p>
+                Available network nodes
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ACTIVE CONNECTIONS -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-link"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                ACTIVE CONNECTIONS
+            </span>
+
+            <strong>
+                {{ links|length }}
+            </strong>
+
+            <p>
+                Defined node relationships
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DECISION STATE -->
+
+    <div class="stat-card ready-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                DECISION STATE
+            </span>
+
+            <strong>
+                {% if nodes|length >= 2 %}
+                    READY
+                {% else %}
+                    WAITING
+                {% endif %}
+            </strong>
+
+            <p>
+                {% if nodes|length >= 2 %}
+                    Network structure available
+                {% else %}
+                    Add at least two active nodes
+                {% endif %}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ADD CONNECTION -->
+
+<section class="content-card">
+
+
+    <div class="section-header">
+
+        <div class="section-number">
+            01
+        </div>
+
+
+        <div>
+
+            <span class="section-label">
+                NETWORK CONFIGURATION
+            </span>
+
+            <h2>
+                Add Network Connection
+            </h2>
+
+            <p>
+                Connect two active network nodes.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message
+                {% if message.tags %}
+                    {{ message.tags }}
+                {% endif %}">
+
+                <i class="fa-solid
+                    {% if message.tags == 'success' %}
+                        fa-circle-check
+                    {% else %}
+                        fa-circle-exclamation
+                    {% endif %}">
+                </i>
+
+                <span>
+                    {{ message }}
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+
+    <!-- FORM -->
+
+    {% if nodes|length >= 2 %}
+
+    <form method="POST"
+          action="{% url 'add_network_link' %}">
+
+        {% csrf_token %}
+
+
+        <div class="connection-grid">
+
+
+            <!-- SOURCE -->
+
+            <div class="form-group">
+
+                <label>
+                    Source Node
+                </label>
+
+                <select name="source_node"
+                        id="sourceNode"
+                        required>
+
+                    <option value="">
+                        Select source node
+                    </option>
+
+
+                    {% for node in nodes %}
+
+                    <option value="{{ node.id }}">
+
+                        {{ node.node_id }}
+                        -
+                        {{ node.node_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+
+            <!-- CONNECTION ICON -->
+
+            <div class="connection-symbol">
+
+                <div>
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                </div>
+
+                <span>
+                    CONNECT
+                </span>
+
+            </div>
+
+
+
+            <!-- DESTINATION -->
+
+            <div class="form-group">
+
+                <label>
+                    Destination Node
+                </label>
+
+                <select name="destination_node"
+                        id="destinationNode"
+                        required>
+
+                    <option value="">
+                        Select destination node
+                    </option>
+
+
+                    {% for node in nodes %}
+
+                    <option value="{{ node.id }}">
+
+                        {{ node.node_id }}
+                        -
+                        {{ node.node_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STRENGTH -->
+
+        <div class="strength-area">
+
+
+            <div class="form-group">
+
+                <label>
+                    Connection Strength
+                </label>
+
+                <input type="number"
+                       name="connection_strength"
+                       min="0"
+                       max="1"
+                       step="0.01"
+                       value="0.50"
+                       required>
+
+                <small>
+                    Enter a value between 0.00 and 1.00.
+                </small>
+
+            </div>
+
+
+            <button type="submit"
+                    class="primary-button">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Connection
+
+            </button>
+
+        </div>
+
+    </form>
+
+
+    {% else %}
+
+    <div class="configuration-warning">
+
+        <div class="warning-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Network configuration is not ready
+            </strong>
+
+            <p>
+                At least two active nodes are required before
+                creating a network connection.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+
+<!-- CONNECTIONS -->
+
+<section class="content-card">
+
+
+    <div class="section-header">
+
+        <div class="section-number">
+            02
+        </div>
+
+
+        <div>
+
+            <span class="section-label">
+                CONNECTION MAP
+            </span>
+
+            <h2>
+                Network Connections
+            </h2>
+
+            <p>
+                Active communication relationships
+                between network nodes.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    SOURCE NODE
+                </th>
+
+                <th>
+                    CONNECTION
+                </th>
+
+                <th>
+                    DESTINATION NODE
+                </th>
+
+                <th>
+                    STRENGTH
+                </th>
+
+                <th>
+                    STATUS
+                </th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for link in links %}
+
+            <tr>
+
+
+                <!-- SOURCE -->
+
+                <td>
+
+                    <div class="node-cell">
+
+                        <div class="mini-icon">
+
+                            <i class="fa-solid fa-circle-nodes"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                {{ link.source_node.node_id }}
+                            </strong>
+
+                            <small>
+                                {{ link.source_node.node_name }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+
+                <!-- CONNECTION -->
+
+                <td class="connection-cell">
+
+                    <span>
+                        ↔
+                    </span>
+
+                </td>
+
+
+
+                <!-- DESTINATION -->
+
+                <td>
+
+                    <div class="node-cell">
+
+                        <div class="mini-icon">
+
+                            <i class="fa-solid fa-circle-nodes"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                {{ link.destination_node.node_id }}
+                            </strong>
+
+                            <small>
+                                {{ link.destination_node.node_name }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+
+                <!-- STRENGTH -->
+
+                <td>
+
+                    <span class="strength-value">
+
+                        {{ link.connection_strength|floatformat:2 }}
+
+                    </span>
+
+                </td>
+
+
+
+                <!-- STATUS -->
+
+                <td>
+
+                    <span class="active-status">
+
+                        <span></span>
+
+                        ACTIVE
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="5">
+
+                    <div class="empty-table">
+
+                        <i class="fa-solid fa-link-slash"></i>
+
+                        <strong>
+                            No network connections
+                        </strong>
+
+                        <span>
+                            Add a connection above to define
+                            neighboring nodes.
+                        </span>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- NEIGHBORS -->
+
+<section class="content-card">
+
+
+    <div class="section-header">
+
+        <div class="section-number">
+            03
+        </div>
+
+
+        <div>
+
+            <span class="section-label">
+                DISTRIBUTED COMMUNICATION
+            </span>
+
+            <h2>
+                Neighbor Nodes
+            </h2>
+
+            <p>
+                Nodes that can participate in distributed
+                information exchange.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="neighbor-grid">
+
+
+        {% for item in network_data %}
+
+        <div class="neighbor-card">
+
+
+            <div class="neighbor-top">
+
+
+                <div class="node-avatar">
+
+                    <i class="fa-solid fa-server"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ item.node.node_id }}
+                    </strong>
+
+                    <span>
+                        {{ item.node.node_name }}
+                    </span>
+
+                </div>
+
+
+                <span class="node-status">
+                    ACTIVE
+                </span>
+
+            </div>
+
+
+
+            <div class="neighbor-title">
+                NEIGHBOR NODES
+            </div>
+
+
+
+            {% if item.neighbors %}
+
+            <div class="neighbor-list">
+
+
+                {% for neighbor in item.neighbors %}
+
+                <div class="neighbor-item">
+
+                    <span class="neighbor-dot"></span>
+
+
+                    <div>
+
+                        <strong>
+                            {{ neighbor.node_id }}
+                        </strong>
+
+                        <small>
+                            {{ neighbor.node_name }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+            {% else %}
+
+            <div class="no-neighbors">
+
+                <i class="fa-solid fa-circle-minus"></i>
+
+                No neighboring nodes
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="empty-table">
+
+            <i class="fa-solid fa-server"></i>
+
+            <strong>
+                No active nodes available
+            </strong>
+
+            <span>
+                Create active nodes in the Admin module.
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<!-- NEXT STAGE -->
+
+<section class="next-card">
+
+    <div>
+
+        <span class="section-label">
+            NEXT STAGE
+        </span>
+
+        <h2>
+            Belief Propagation
+        </h2>
+
+        <p>
+            The defined neighbor relationships will be used
+            to exchange probabilistic threat information
+            between nodes.
+        </p>
+
+    </div>
+
+
+    <button type="button"
+            class="next-button"
+            onclick="openBeliefPropagation()">
+
+        Continue to Belief Propagation
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+
+{% endblock %}

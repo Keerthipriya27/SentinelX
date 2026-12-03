@@ -1,0 +1,812 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Policies | Adaptive Cybersecurity</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/policy_list.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    class="back-button"
+                    onclick="openDashboard()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+            <div>
+
+                <span>POLICY MANAGEMENT</span>
+
+                <h1>Security Policies</h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+            <div class="admin-info">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <span>{{ username }}</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- TITLE -->
+
+        <div class="page-title-section">
+
+            <div>
+
+                <span class="page-label">
+                    SECURITY CONTROL
+                </span>
+
+                <h2>Security Policy Management</h2>
+
+                <p>
+                    Create and manage security policies used
+                    for adaptive threat mitigation.
+                </p>
+
+            </div>
+
+
+            <button type="button"
+                    class="add-policy-button"
+                    onclick="openAddPolicy()">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Security Policy
+
+            </button>
+
+        </div>
+
+
+        <!-- MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    {% if message.tags == 'success' %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {% endif %}
+
+                    <span>{{ message }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- STATISTICS -->
+
+        <div class="policy-stats">
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Total Policies</span>
+
+                    <strong>{{ policies|length }}</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Active Policies</span>
+
+                    <strong id="activeCount">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Highest Priority</span>
+
+                    <strong id="highestPriority">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Avg Protection</span>
+
+                    <strong id="averageProtection">0.00</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- POLICY TABLE -->
+
+        <div class="policies-card">
+
+
+            <div class="table-header">
+
+                <div>
+
+                    <span class="card-label">
+                        POLICY ENGINE
+                    </span>
+
+                    <h3>Registered Security Policies</h3>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search policies..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            {% if policies %}
+
+                <div class="table-container">
+
+                    <table id="policiesTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Policy</th>
+
+                                <th>Action</th>
+
+                                <th>Priority</th>
+
+                                <th>Protection</th>
+
+                                <th>Cost</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for policy in policies %}
+
+                                <tr>
+
+
+                                    <!-- POLICY -->
+
+                                    <td>
+
+                                        <div class="policy-info">
+
+                                            <div class="policy-icon">
+
+                                                {% if policy.action == 'ALLOW' %}
+
+                                                    <i class="fa-solid fa-check"></i>
+
+                                                {% elif policy.action == 'MONITOR' %}
+
+                                                    <i class="fa-solid fa-eye"></i>
+
+                                                {% elif policy.action == 'RESTRICT' %}
+
+                                                    <i class="fa-solid fa-user-lock"></i>
+
+                                                {% elif policy.action == 'BLOCK' %}
+
+                                                    <i class="fa-solid fa-ban"></i>
+
+                                                {% else %}
+
+                                                    <i class="fa-solid fa-link-slash"></i>
+
+                                                {% endif %}
+
+                                            </div>
+
+
+                                            <div>
+
+                                                <strong>
+                                                    {{ policy.policy_name }}
+                                                </strong>
+
+                                                <span>
+                                                    {{ policy.description|default:"No description provided" }}
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- ACTION -->
+
+                                    <td>
+
+                                        {% if policy.action == 'ALLOW' %}
+
+                                            <span class="action-badge allow">
+                                                <i class="fa-solid fa-check"></i>
+                                                Allow
+                                            </span>
+
+                                        {% elif policy.action == 'MONITOR' %}
+
+                                            <span class="action-badge monitor">
+                                                <i class="fa-solid fa-eye"></i>
+                                                Monitor
+                                            </span>
+
+                                        {% elif policy.action == 'RESTRICT' %}
+
+                                            <span class="action-badge restrict">
+                                                <i class="fa-solid fa-user-lock"></i>
+                                                Restrict
+                                            </span>
+
+                                        {% elif policy.action == 'BLOCK' %}
+
+                                            <span class="action-badge block">
+                                                <i class="fa-solid fa-ban"></i>
+                                                Block
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="action-badge isolate">
+                                                <i class="fa-solid fa-link-slash"></i>
+                                                Isolate
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- PRIORITY -->
+
+                                    <td>
+
+                                        <span class="priority">
+                                            {{ policy.priority }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- PROTECTION -->
+
+                                    <td>
+
+                                        <div class="score-container">
+
+                                            <span class="protection-value">
+                                                {{ policy.protection_score|floatformat:2 }}
+                                            </span>
+
+                                            <div class="score-bar">
+
+                                                <div
+                                                    class="score-fill"
+                                                    style="width: {% widthratio policy.protection_score 1 100 %}%"
+                                                ></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- COST -->
+
+                                    <td>
+
+                                        <span class="cost-value">
+                                            {{ policy.enforcement_cost|floatformat:2 }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if policy.enabled %}
+
+                                            <span class="status active">
+
+                                                <span></span>
+
+                                                Active
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status inactive">
+
+                                                <span></span>
+
+                                                Disabled
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <td>
+
+                                        <div class="actions">
+
+                                            <button
+                                                type="button"
+                                                class="action-button edit"
+                                                onclick="editPolicy('{{ policy.id }}')"
+                                                title="Edit Policy"
+                                            >
+
+                                                <i class="fa-solid fa-pen"></i>
+
+                                            </button>
+
+
+                                            <button
+                                                type="button"
+                                                class="action-button delete"
+                                                onclick="openDeleteModal(
+                                                    '{{ policy.id }}',
+                                                    '{{ policy.policy_name|escapejs }}'
+                                                )"
+                                                title="Delete Policy"
+                                            >
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <h3>No Security Policies Found</h3>
+
+                    <p>
+                        There are currently no security policies
+                        configured in the system.
+                    </p>
+
+                    <button type="button"
+                            class="empty-button"
+                            onclick="openAddPolicy()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Create Your First Policy
+
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Security Policy Management
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+<!-- DELETE MODAL -->
+
+<div class="modal-overlay"
+     id="deleteModal">
+
+
+    <div class="delete-modal">
+
+        <div class="delete-icon">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </div>
+
+
+        <h3>Delete Security Policy?</h3>
+
+
+        <p>
+
+            Are you sure you want to delete
+
+            <strong id="deletePolicyName"></strong>?
+
+            <br>
+
+            This action cannot be undone.
+
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="cancel-delete"
+                    onclick="closeDeleteModal()">
+
+                Cancel
+
+            </button>
+
+
+            <form method="POST"
+                  id="deleteForm">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="confirm-delete">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete Policy
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function openDashboard() {
+    window.location.href = "{% url 'admin_dashboard' %}";
+}
+
+
+function openAddPolicy() {
+    window.location.href = "{% url 'add_policy' %}";
+}
+
+
+function editPolicy(policyId) {
+    window.location.href = "/policies/edit/" + policyId + "/";
+}
+
+
+/* SEARCH */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "keyup",
+        function() {
+
+            const searchValue =
+                this.value.toLowerCase();
+
+            const rows =
+                document.querySelectorAll(
+                    "#policiesTable tbody tr"
+                );
+
+            rows.forEach(function(row) {
+
+                const rowText =
+                    row.textContent.toLowerCase();
+
+                row.style.display =
+                    rowText.includes(searchValue)
+                        ? ""
+                        : "none";
+
+            });
+
+        }
+    );
+
+}
+
+
+/* STATISTICS */
+
+let active = 0;
+let totalProtection = 0;
+let totalPolicies = 0;
+let highestPriority = null;
+
+const policyRows =
+    document.querySelectorAll(
+        "#policiesTable tbody tr"
+    );
+
+policyRows.forEach(function(row) {
+
+    const status =
+        row.querySelector(".status");
+
+    if (status &&
+        status.classList.contains("active")) {
+
+        active++;
+
+    }
+
+    const protection =
+        row.querySelector(".protection-value");
+
+    if (protection) {
+
+        totalProtection +=
+            parseFloat(protection.textContent);
+
+        totalPolicies++;
+
+    }
+
+    const priority =
+        row.querySelector(".priority");
+
+    if (priority) {
+
+        const value =
+            parseInt(priority.textContent);
+
+        if (
+            highestPriority === null ||
+            value < highestPriority
+        ) {
+
+            highestPriority = value;
+
+        }
+
+    }
+
+});
+
+
+document.getElementById("activeCount").textContent =
+    active;
+
+
+if (totalPolicies > 0) {
+
+    document.getElementById("averageProtection").textContent =
+        (totalProtection / totalPolicies).toFixed(2);
+
+}
+
+
+if (highestPriority !== null) {
+
+    document.getElementById("highestPriority").textContent =
+        highestPriority;
+
+}
+
+
+/* DELETE MODAL */
+
+function openDeleteModal(policyId, policyName) {
+
+    document.getElementById(
+        "deletePolicyName"
+    ).textContent = policyName;
+
+    document.getElementById(
+        "deleteForm"
+    ).action =
+        "/policies/delete/" + policyId + "/";
+
+    document.getElementById(
+        "deleteModal"
+    ).classList.add("show");
+
+}
+
+
+function closeDeleteModal() {
+
+    document.getElementById(
+        "deleteModal"
+    ).classList.remove("show");
+
+}
+
+
+document.getElementById(
+    "deleteModal"
+).addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+
+            closeDeleteModal();
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

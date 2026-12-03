@@ -1,0 +1,572 @@
+{% extends 'adaptive_decision/base.html' %}
+{% load static %}
+
+{% block title %}Decision History | Adaptive Decision{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/adaptive_decision/decision_history.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="top-header">
+
+    <div>
+        <span class="eyebrow">RECORDS</span>
+
+        <h1>Decision History</h1>
+
+        <p>
+            Review previously recorded adaptive
+            cybersecurity decisions.
+        </p>
+    </div>
+
+
+    <div class="engine-status">
+
+        <span class="status-dot"></span>
+
+        RECORDING ACTIVE
+
+    </div>
+
+</div>
+
+
+<section class="summary-grid">
+
+    <div class="summary-card">
+
+        <div class="summary-icon">
+            <i class="fas fa-database"></i>
+        </div>
+
+        <div>
+            <span>
+                Total Decisions
+            </span>
+
+            <strong>
+                {{ total_decisions }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon block-icon">
+            <i class="fas fa-ban"></i>
+        </div>
+
+        <div>
+            <span>
+                Block Decisions
+            </span>
+
+            <strong>
+                {{ block_count }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon isolate-icon">
+            <i class="fas fa-network-wired"></i>
+        </div>
+
+        <div>
+            <span>
+                Isolation Decisions
+            </span>
+
+            <strong>
+                {{ isolate_count }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card highlight">
+
+        <div class="summary-icon active-icon">
+            <i class="fas fa-circle-check"></i>
+        </div>
+
+        <div>
+            <span>
+                System Status
+            </span>
+
+            <strong>
+                ACTIVE
+            </strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                DECISION RECORDS
+            </span>
+
+            <h2>
+                Previous Decisions
+            </h2>
+
+            <p>
+                Complete record of threat analysis,
+                selected policy and mitigation response.
+            </p>
+
+        </div>
+
+
+        {% if history %}
+
+        <div class="record-count">
+
+            <i class="fas fa-list-check"></i>
+
+            {{ total_decisions }} Records
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if history %}
+
+    <div class="table-container">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Threat ID</th>
+
+                        <th>Node</th>
+
+                        <th>Threat</th>
+
+                        <th>Risk Score</th>
+
+                        <th>Risk Level</th>
+
+                        <th>Policy</th>
+
+                        <th>Action</th>
+
+                        <th>Utility</th>
+
+                        <th>Mitigation</th>
+
+                        <th>Result</th>
+
+                        <th>Date & Time</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for record in history %}
+
+                    <tr>
+
+                        <td class="row-number">
+
+                            {{ forloop.counter }}
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="threat-id">
+
+                                <i class="fas fa-fingerprint"></i>
+
+                                <strong>
+                                    {{ record.threat_id }}
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="node-info">
+
+                                <div class="node-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ record.node_id }}
+                                    </strong>
+
+                                    <span>
+                                        {{ record.node_name }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="threat-type">
+
+                                {{ record.threat_type }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="risk-score">
+
+                                <strong>
+                                    {{ record.risk_score|floatformat:3 }}
+                                </strong>
+
+                                <div class="risk-bar">
+
+                                    <div class="risk-fill"
+                                         style="width: {{ record.risk_score|floatformat:0 }}%;">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="risk-badge risk-{{ record.risk_level|lower }}">
+
+                                {% if record.risk_level == 'LOW' %}
+
+                                    <i class="fas fa-circle-check"></i>
+
+                                {% elif record.risk_level == 'MEDIUM' %}
+
+                                    <i class="fas fa-triangle-exclamation"></i>
+
+                                {% elif record.risk_level == 'HIGH' %}
+
+                                    <i class="fas fa-circle-exclamation"></i>
+
+                                {% else %}
+
+                                    <i class="fas fa-skull-crossbones"></i>
+
+                                {% endif %}
+
+                                {{ record.risk_level }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="policy-info">
+
+                                <i class="fas fa-file-shield"></i>
+
+                                <span>
+                                    {{ record.policy_name }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="action-badge action-{{ record.action|lower }}">
+
+                                {{ record.action }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if record.utility_score %}
+
+                                <span class="utility-score">
+                                    {{ record.utility_score|floatformat:3 }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="not-available">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="mitigation-badge mitigation-{{ record.mitigation_status|lower }}">
+
+                                {% if record.mitigation_status == 'COMPLETED' %}
+
+                                    <i class="fas fa-check-circle"></i>
+
+                                {% else %}
+
+                                    <i class="fas fa-circle-xmark"></i>
+
+                                {% endif %}
+
+                                {{ record.mitigation_status }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="result-cell">
+
+                                <i class="fas fa-shield-halved"></i>
+
+                                <span>
+                                    {{ record.mitigation_result }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="date-cell">
+
+                                <i class="far fa-clock"></i>
+
+                                <span>
+
+                                    {{ record.created_at|date:"d M Y" }}
+
+                                    <small>
+                                        {{ record.created_at|date:"h:i A" }}
+                                    </small>
+
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-clock-rotate-left"></i>
+
+        </div>
+
+        <h3>
+            No Decisions Recorded
+        </h3>
+
+        <p>
+            No completed mitigation decisions are available yet.
+            Complete the Adaptive Decision workflow and execute
+            a mitigation action to create the first record.
+        </p>
+
+
+        <button type="button"
+                class="empty-button"
+                onclick="openPolicySelection()">
+
+            <i class="fas fa-arrow-right"></i>
+
+            Start Policy Selection
+
+        </button>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="info-card">
+
+    <div class="info-icon">
+
+        <i class="fas fa-circle-info"></i>
+
+    </div>
+
+
+    <div class="info-content">
+
+        <span class="info-label">
+            SYSTEM INFORMATION
+        </span>
+
+        <h2>
+            Why Decision History?
+        </h2>
+
+        <p>
+            Decision History provides a permanent record of
+            how the adaptive decision engine responded to
+            cybersecurity threats. It records the affected
+            node, risk condition, selected security policy,
+            final action, mitigation status and time of the
+            decision.
+        </p>
+
+
+        <div class="information-flow">
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+
+                <span>
+                    Threat
+                </span>
+
+            </div>
+
+
+            <i class="fas fa-arrow-right"></i>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    <i class="fas fa-file-shield"></i>
+                </div>
+
+                <span>
+                    Policy
+                </span>
+
+            </div>
+
+
+            <i class="fas fa-arrow-right"></i>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+
+                <span>
+                    Mitigation
+                </span>
+
+            </div>
+
+
+            <i class="fas fa-arrow-right"></i>
+
+
+            <div class="flow-item">
+
+                <div class="flow-icon">
+                    <i class="fas fa-clock-rotate-left"></i>
+                </div>
+
+                <span>
+                    History
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        Decentralized Decision Framework
+    </span>
+
+</footer>
+
+{% endblock %}

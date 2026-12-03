@@ -1,0 +1,352 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Adaptive Cybersecurity</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_login.css' %}">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- LEFT SIDE -->
+    <div class="login-info">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡
+            </div>
+
+            <div>
+                <h2>Adaptive</h2>
+                <span>CYBERSECURITY</span>
+            </div>
+
+        </div>
+
+
+        <div class="info-content">
+
+            <div class="security-badge">
+
+                <span class="pulse"></span>
+
+                SECURE ADMINISTRATOR ACCESS
+
+            </div>
+
+
+            <h1>
+                Control the
+                <span>Security Environment.</span>
+            </h1>
+
+
+            <p>
+
+                Manage network nodes, configure security policies,
+                monitor system activity, and control the adaptive
+                cybersecurity framework from a single administrative
+                interface.
+
+            </p>
+
+
+            <div class="security-points">
+
+                <div class="point">
+
+                    <div class="point-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Network Management</strong>
+
+                        <small>
+                            Manage and monitor network nodes
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="point">
+
+                    <div class="point-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Security Policies</strong>
+
+                        <small>
+                            Configure adaptive security policies
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="point">
+
+                    <div class="point-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>System Monitoring</strong>
+
+                        <small>
+                            Track security events and decisions
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            Adaptive Policy-Oriented Cybersecurity
+
+            <span>•</span>
+
+            B.Tech Academic Prototype
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="login-container">
+
+        <div class="login-card">
+
+
+            <div class="mobile-brand">
+
+                <div class="mobile-icon">
+                    🛡
+                </div>
+
+                <h2>Adaptive Cybersecurity</h2>
+
+            </div>
+
+
+            <div class="login-header">
+
+                <div class="login-icon">
+                    ⚙
+                </div>
+
+                <div>
+
+                    <h2>Admin Login</h2>
+
+                    <p>
+                        Sign in to access the administration panel
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERROR / SUCCESS MESSAGES -->
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter admin username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter admin password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()">
+
+                            👁
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    <span>
+                        Sign In
+                    </span>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+            <div class="security-notice">
+
+                <span class="notice-icon">
+                    🔐
+                </span>
+
+                <div>
+
+                    <strong>Protected Area</strong>
+
+                    <p>
+                        Authorized administrators only.
+                        All access attempts are monitored.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+    } else {
+
+        password.type = "password";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

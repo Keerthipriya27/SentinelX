@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Threat</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/threat_form.css' %}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            <h2>CYBERSEC</h2>
+            <p>Threat Monitoring</p>
+        </div>
+
+        <button type="button" onclick="openDashboard()">
+            Dashboard
+        </button>
+
+        <button type="button" onclick="openNodes()">
+            View Nodes
+        </button>
+        
+        <button type="button" class="active">
+            Add Threat
+        </button>
+
+        <button type="button" onclick="openThreats()">
+            View Threats
+        </button>
+
+        <button type="button" onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="top-bar">
+
+            <div>
+                <h1>Add New Threat</h1>
+                <p>Register a security threat in the network</p>
+            </div>
+
+            <div class="user-info">
+                Logged in as:
+                <strong>{{ username }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="section-title">
+                    Threat Information
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Threat ID</label>
+
+                        <input type="text"
+                               name="threat_id"
+                               placeholder="Example: THR001"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Node</label>
+
+                        <select name="node" required>
+
+                            <option value="">
+                                Select Node
+                            </option>
+
+                            {% for node in nodes %}
+
+                            <option value="{{ node.id }}">
+                                {{ node.node_id }} -
+                                {{ node.node_name }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Threat Type</label>
+
+                    <select name="threat_type" required>
+
+                        <option value="">
+                            Select Threat Type
+                        </option>
+
+                        {% for value, label in threat_types %}
+
+                        <option value="{{ value }}">
+                            {{ label }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="section-title">
+                    Threat Assessment
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Threat Severity
+                            <span>0.0 - 1.0</span>
+                        </label>
+
+                        <input type="number"
+                               name="threat_severity"
+                               min="0"
+                               max="1"
+                               step="0.01"
+                               value="0.50"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Vulnerability
+                            <span>0.0 - 1.0</span>
+                        </label>
+
+                        <input type="number"
+                               name="vulnerability"
+                               min="0"
+                               max="1"
+                               step="0.01"
+                               value="0.50"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Suspicious Activity
+                        <span>0.0 - 1.0</span>
+                    </label>
+
+                    <input type="number"
+                           name="suspicious_activity"
+                           min="0"
+                           max="1"
+                           step="0.01"
+                           value="0.50"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea name="description"
+                              rows="5"
+                              placeholder="Describe the detected threat..."></textarea>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="button"
+                            class="cancel-btn"
+                            onclick="openThreats()">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="submit-btn">
+                        Add Threat
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function openDashboard() {
+    window.location.href =
+        "{% url 'threat_monitoring_dashboard' %}";
+}
+
+function openNodes() {
+    window.location.href =
+        "{% url 'threat_nodes' %}";
+}
+
+function openThreats() {
+    window.location.href =
+        "{% url 'threat_list' %}";
+}
+
+function logout() {
+    window.location.href =
+        "{% url 'threat_logout' %}";
+}
+
+</script>
+
+</body>
+</html>

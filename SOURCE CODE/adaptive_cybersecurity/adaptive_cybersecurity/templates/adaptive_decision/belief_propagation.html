@@ -1,0 +1,808 @@
+{% extends 'adaptive_decision/base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+    Belief Propagation | CyberSec
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/adaptive_decision/belief_propagation.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- PAGE HEADER -->
+
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <div class="page-label">
+            DECENTRALIZED REASONING
+        </div>
+
+        <h1>
+            Belief Propagation
+        </h1>
+
+        <p>
+            Exchange threat beliefs between neighboring
+            network nodes and update the security belief
+            of the affected node.
+        </p>
+
+    </div>
+
+
+    <div class="user-card">
+
+        <div class="user-icon">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Logged in as
+            </span>
+
+            <strong>
+                {{ username }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- EXPLANATION -->
+
+<section class="explanation-card">
+
+    <div class="explanation-icon">
+
+        <i class="fa-solid fa-brain"></i>
+
+    </div>
+
+
+    <div>
+
+        <span class="section-label">
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            Neighboring nodes contribute threat information
+        </h2>
+
+        <p>
+            The selected node starts with its local threat
+            belief. Each neighboring node contributes an
+            incoming message based on its belief, trust
+            score and connection strength.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 01 -->
+
+<section class="content-card">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 01
+            </span>
+
+            <h2>
+                Select Active Threat
+            </h2>
+
+            <p>
+                Choose the threat that will be processed
+                through belief propagation.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="threat-selector">
+
+        <div class="selector-field">
+
+            <label>
+                Active Threat
+            </label>
+
+
+            <select id="threatSelect">
+
+                <option value="">
+                    Select a threat
+                </option>
+
+
+                {% for threat in active_threats %}
+
+                <option value="{{ threat.id }}"
+                    {% if selected_threat and selected_threat.id == threat.id %}
+                        selected
+                    {% endif %}>
+
+                    {{ threat.threat_id }}
+                    -
+                    {{ threat.get_threat_type_display }}
+                    -
+                    Risk
+                    {{ threat.risk_score|floatformat:2 }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <button type="button"
+                class="primary-button"
+                onclick="runPropagation()">
+
+            <i class="fa-solid fa-play"></i>
+
+            Run Belief Propagation
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+{% if selected_threat %}
+
+
+<!-- STEP 02 -->
+
+<section class="content-card">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 02
+            </span>
+
+            <h2>
+                Selected Threat
+            </h2>
+
+        </div>
+
+
+        {% if selected_threat.risk_level == 'LOW' %}
+
+        <span class="risk-badge low">
+            LOW
+        </span>
+
+        {% elif selected_threat.risk_level == 'MEDIUM' %}
+
+        <span class="risk-badge medium">
+            MEDIUM
+        </span>
+
+        {% elif selected_threat.risk_level == 'HIGH' %}
+
+        <span class="risk-badge high">
+            HIGH
+        </span>
+
+        {% else %}
+
+        <span class="risk-badge critical">
+            CRITICAL
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="selected-grid">
+
+
+        <div class="selected-item">
+
+            <span>
+                THREAT ID
+            </span>
+
+            <strong>
+                {{ selected_threat.threat_id }}
+            </strong>
+
+        </div>
+
+
+        <div class="selected-item">
+
+            <span>
+                THREAT TYPE
+            </span>
+
+            <strong>
+                {{ selected_threat.get_threat_type_display }}
+            </strong>
+
+        </div>
+
+
+        <div class="selected-item">
+
+            <span>
+                NODE
+            </span>
+
+            <strong>
+                {{ selected_threat.node.node_id }}
+            </strong>
+
+        </div>
+
+
+        <div class="selected-item">
+
+            <span>
+                LOCAL RISK
+            </span>
+
+            <strong class="cyan-value">
+                {{ local_belief|floatformat:2 }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- BELIEF FORMULA -->
+
+<section class="formula-card">
+
+    <span class="section-label">
+        BELIEF UPDATE
+    </span>
+
+
+    <h2>
+        Prototype Belief Propagation Calculation
+    </h2>
+
+
+    <div class="formula-box">
+
+
+        <div class="formula-item">
+
+            <span>
+                Local Belief
+            </span>
+
+            <strong>
+                {{ local_belief|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+        <div class="formula-item">
+
+            <span>
+                Incoming Messages
+            </span>
+
+            <strong>
+                {{ total_message|floatformat:3 }}
+            </strong>
+
+        </div>
+
+
+        <div class="formula-item">
+
+            <span>
+                Total Influence Weight
+            </span>
+
+            <strong>
+                {{ total_weight|floatformat:3 }}
+            </strong>
+
+        </div>
+
+
+        <div class="main-formula">
+
+            <span>
+                Updated Belief
+            </span>
+
+            <strong>
+
+                (
+                Local Belief
+                +
+                Incoming Messages
+                )
+                /
+                (
+                1
+                +
+                Total Influence Weight
+                )
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 03 -->
+
+<section class="content-card">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 03
+            </span>
+
+            <h2>
+                Incoming Neighbor Messages
+            </h2>
+
+            <p>
+                Information contributed by connected
+                neighboring nodes.
+            </p>
+
+        </div>
+
+
+        <div class="count-badge">
+
+            {{ neighbors_data|length }}
+
+            NEIGHBORS
+
+        </div>
+
+    </div>
+
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    NEIGHBOR
+                </th>
+
+                <th>
+                    BELIEF
+                </th>
+
+                <th>
+                    TRUST
+                </th>
+
+                <th>
+                    CONNECTION
+                </th>
+
+                <th>
+                    INFLUENCE
+                </th>
+
+                <th>
+                    MESSAGE
+                </th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for item in neighbors_data %}
+
+            <tr>
+
+
+                <!-- NEIGHBOR -->
+
+                <td>
+
+                    <div class="node-cell">
+
+                        <div class="node-icon">
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                {{ item.node.node_id }}
+                            </strong>
+
+                            <small>
+                                {{ item.node.node_name }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <!-- BELIEF -->
+
+                <td>
+
+                    <span class="value">
+
+                        {{ item.neighbor_belief|floatformat:2 }}
+
+                    </span>
+
+                </td>
+
+
+                <!-- TRUST -->
+
+                <td>
+
+                    {{ item.trust_score|floatformat:2 }}
+
+                </td>
+
+
+                <!-- CONNECTION -->
+
+                <td>
+
+                    {{ item.connection_strength|floatformat:2 }}
+
+                </td>
+
+
+                <!-- INFLUENCE -->
+
+                <td>
+
+                    <span class="influence-value">
+
+                        {{ item.influence_weight|floatformat:3 }}
+
+                    </span>
+
+                </td>
+
+
+                <!-- MESSAGE -->
+
+                <td>
+
+                    <span class="message-value">
+
+                        {{ item.message_value|floatformat:3 }}
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="6">
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                        <strong>
+                            No neighboring nodes found
+                        </strong>
+
+                        <span>
+                            Add network connections in
+                            Network Topology first.
+                        </span>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 04 -->
+
+<section class="result-card">
+
+
+    <div class="result-left">
+
+        <span class="section-label">
+            STEP 04
+        </span>
+
+        <h2>
+            Updated Network Belief
+        </h2>
+
+        <p>
+            The affected node's belief after receiving
+            information from its neighboring nodes.
+        </p>
+
+    </div>
+
+
+    <div class="result-value">
+
+        <span>
+            UPDATED BELIEF
+        </span>
+
+        <strong>
+            {{ updated_belief|floatformat:3 }}
+        </strong>
+
+        <small>
+
+            Change:
+
+            {{ belief_change|floatformat:3 }}
+
+        </small>
+
+    </div>
+
+
+    <div class="result-level">
+
+        <span>
+            UPDATED RISK LEVEL
+        </span>
+
+
+        <strong class="
+            {% if updated_level == 'LOW' %}
+                low-text
+            {% elif updated_level == 'MEDIUM' %}
+                medium-text
+            {% elif updated_level == 'HIGH' %}
+                high-text
+            {% else %}
+                critical-text
+            {% endif %}">
+
+            {{ updated_level }}
+
+        </strong>
+
+    </div>
+
+</section>
+
+
+
+<!-- NEXT STAGE -->
+
+<section class="next-card">
+
+    <div>
+
+        <span class="section-label">
+            NEXT STAGE
+        </span>
+
+        <h2>
+            Message Passing
+        </h2>
+
+        <p>
+            The calculated beliefs can now be exchanged
+            as distributed messages between network nodes.
+        </p>
+
+    </div>
+
+
+    <button type="button"
+            class="next-button"
+            onclick="openMessagePassingWithThreat()">
+
+        Continue to Message Passing
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+{% else %}
+
+
+<!-- EMPTY -->
+
+<section class="empty-large">
+
+    <div class="empty-icon">
+
+        <i class="fa-solid fa-brain"></i>
+
+    </div>
+
+
+    <h2>
+        No Active Threat Available
+    </h2>
+
+
+    <p>
+        Create an active threat in Threat Monitoring
+        before running Belief Propagation.
+    </p>
+
+
+    <button type="button"
+            class="empty-button"
+            onclick="openDecisionAnalysis()">
+
+        Go to Decision Analysis
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+{% endif %}
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        •
+    </span>
+
+    <span>
+        Decentralized Decision Engine
+    </span>
+
+</footer>
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+function runPropagation() {
+
+    const threatSelect =
+        document.getElementById("threatSelect");
+
+    const threatId =
+        threatSelect.value;
+
+    if (!threatId) {
+
+        alert(
+            "Please select an active threat."
+        );
+
+        return;
+    }
+
+
+    window.location.href =
+        "{% url 'belief_propagation' %}" +
+        "?threat_id=" +
+        encodeURIComponent(threatId);
+
+}
+
+
+function openMessagePassingWithThreat() {
+
+    {% if selected_threat %}
+
+    window.location.href =
+        "{% url 'message_passing' %}" +
+        "?threat_id={{ selected_threat.id }}";
+
+    {% endif %}
+
+}
+
+</script>
+
+{% endblock %}

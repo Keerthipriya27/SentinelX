@@ -1,0 +1,793 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Network Nodes | Adaptive Cybersecurity</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/node_list.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<div class="page-container">
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <a href="{% url 'admin_dashboard' %}"
+               class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </a>
+
+            <div>
+
+                <span>NETWORK MANAGEMENT</span>
+
+                <h1>Network Nodes</h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+
+            <div class="admin-info">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <span>{{ username }}</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title-section">
+
+            <div>
+
+                <span class="page-label">
+                    INFRASTRUCTURE CONTROL
+                </span>
+
+                <h2>Network Node Management</h2>
+
+                <p>
+                    Manage network devices connected to the
+                    adaptive cybersecurity framework.
+                </p>
+
+            </div>
+
+
+            <a href="{% url 'add_node' %}"
+               class="add-node-button">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Network Node
+
+            </a>
+
+        </div>
+
+
+        <!-- MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    {% if message.tags == 'success' %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {% endif %}
+
+                    <span>{{ message }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- STATISTICS -->
+
+        <div class="node-stats">
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Total Nodes</span>
+
+                    <strong>{{ nodes|length }}</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Active Nodes</span>
+
+                    <strong id="activeCount">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-circle-pause"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Inactive Nodes</span>
+
+                    <strong id="inactiveCount">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Average Trust</span>
+
+                    <strong id="averageTrust">0.00</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NODE TABLE -->
+
+        <div class="nodes-card">
+
+
+            <div class="table-header">
+
+                <div>
+
+                    <span class="card-label">
+                        REGISTERED DEVICES
+                    </span>
+
+                    <h3>Network Nodes</h3>
+
+                </div>
+
+
+                <div class="table-tools">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search nodes..."
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% if nodes %}
+
+                <div class="table-container">
+
+                    <table id="nodesTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Node</th>
+
+                                <th>Type</th>
+
+                                <th>IP Address</th>
+
+                                <th>Trust</th>
+
+                                <th>Vulnerability</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for node in nodes %}
+
+                                <tr>
+
+
+                                    <!-- NODE -->
+
+                                    <td>
+
+                                        <div class="node-info">
+
+                                            <div class="node-icon">
+
+                                                {% if node.node_type == 'SERVER' %}
+
+                                                    <i class="fa-solid fa-server"></i>
+
+                                                {% elif node.node_type == 'ROUTER' %}
+
+                                                    <i class="fa-solid fa-router"></i>
+
+                                                {% elif node.node_type == 'IOT' %}
+
+                                                    <i class="fa-solid fa-microchip"></i>
+
+                                                {% elif node.node_type == 'DATABASE' %}
+
+                                                    <i class="fa-solid fa-database"></i>
+
+                                                {% else %}
+
+                                                    <i class="fa-solid fa-desktop"></i>
+
+                                                {% endif %}
+
+                                            </div>
+
+
+                                            <div>
+
+                                                <strong>
+                                                    {{ node.node_name }}
+                                                </strong>
+
+                                                <span>
+                                                    {{ node.node_id }}
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- TYPE -->
+
+                                    <td>
+
+                                        <span class="node-type">
+
+                                            {{ node.get_node_type_display }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- IP -->
+
+                                    <td>
+
+                                        <span class="ip-address">
+
+                                            <i class="fa-solid fa-globe"></i>
+
+                                            {{ node.ip_address }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- TRUST -->
+
+                                    <td>
+
+                                        <div class="score-container">
+
+                                            <div class="score-value trust">
+
+                                                {{ node.trust_score|floatformat:2 }}
+
+                                            </div>
+
+                                            <div class="score-bar">
+
+                                                <div
+                                                    class="score-fill trust-fill"
+                                                    style="width: {% widthratio node.trust_score 1 100 %}%"
+                                                ></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- VULNERABILITY -->
+
+                                    <td>
+
+                                        <div class="score-container">
+
+                                            <div class="score-value vulnerability">
+
+                                                {{ node.vulnerability_score|floatformat:2 }}
+
+                                            </div>
+
+                                            <div class="score-bar">
+
+                                                <div
+                                                    class="score-fill vulnerability-fill"
+                                                    style="width: {% widthratio node.vulnerability_score 1 100 %}%"
+                                                ></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if node.status == 'ACTIVE' %}
+
+                                            <span class="status active">
+
+                                                <span></span>
+
+                                                Active
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status inactive">
+
+                                                <span></span>
+
+                                                Inactive
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <td>
+
+                                        <div class="actions">
+
+
+                                            <a
+                                                href="{% url 'edit_node' node.id %}"
+                                                class="action-button edit"
+                                                title="Edit Node"
+                                            >
+
+                                                <i class="fa-solid fa-pen"></i>
+
+                                            </a>
+
+
+                                            <button
+                                                type="button"
+                                                class="action-button delete"
+                                                title="Delete Node"
+                                                onclick="openDeleteModal(
+                                                    '{{ node.id }}',
+                                                    '{{ node.node_name }}'
+                                                )"
+                                            >
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                    </div>
+
+                    <h3>No Network Nodes Found</h3>
+
+                    <p>
+                        There are currently no network nodes
+                        registered in the system.
+                    </p>
+
+                    <a href="{% url 'add_node' %}"
+                       class="empty-button">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Your First Node
+
+                    </a>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Network Node Management
+        </span>
+
+    </footer>
+
+
+</div>
+
+
+<!-- DELETE MODAL -->
+
+<div class="modal-overlay"
+     id="deleteModal">
+
+
+    <div class="delete-modal">
+
+
+        <div class="delete-icon">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </div>
+
+
+        <h3>Delete Network Node?</h3>
+
+
+        <p>
+
+            Are you sure you want to delete
+
+            <strong id="deleteNodeName"></strong>?
+
+            <br>
+
+            This action cannot be undone.
+
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="cancel-delete"
+                onclick="closeDeleteModal()"
+            >
+
+                Cancel
+
+            </button>
+
+
+            <form
+                method="POST"
+                id="deleteForm"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="confirm-delete"
+                >
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete Node
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* ================= SEARCH ================= */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "keyup",
+        function() {
+
+            const searchValue =
+                this.value.toLowerCase();
+
+            const rows =
+                document.querySelectorAll(
+                    "#nodesTable tbody tr"
+                );
+
+            rows.forEach(function(row) {
+
+                const rowText =
+                    row.textContent.toLowerCase();
+
+                if (rowText.includes(searchValue)) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        }
+    );
+
+}
+
+
+/* ================= NODE STATISTICS ================= */
+
+let active = 0;
+let inactive = 0;
+let totalTrust = 0;
+let totalNodes = 0;
+
+const nodeRows =
+    document.querySelectorAll(
+        "#nodesTable tbody tr"
+    );
+
+nodeRows.forEach(function(row) {
+
+    const status =
+        row.querySelector(".status");
+
+    if (status) {
+
+        if (status.classList.contains("active")) {
+
+            active++;
+
+        } else {
+
+            inactive++;
+
+        }
+
+    }
+
+    const trustElement =
+        row.querySelector(".score-value.trust");
+
+    if (trustElement) {
+
+        totalTrust +=
+            parseFloat(
+                trustElement.textContent
+            );
+
+        totalNodes++;
+
+    }
+
+});
+
+
+document.getElementById("activeCount").textContent =
+    active;
+
+document.getElementById("inactiveCount").textContent =
+    inactive;
+
+
+if (totalNodes > 0) {
+
+    document.getElementById("averageTrust").textContent =
+        (totalTrust / totalNodes).toFixed(2);
+
+}
+
+
+/* ================= DELETE MODAL ================= */
+
+function openDeleteModal(nodeId, nodeName) {
+
+    document.getElementById(
+        "deleteNodeName"
+    ).textContent = nodeName;
+
+
+    document.getElementById(
+        "deleteForm"
+    ).action =
+        "/nodes/delete/" + nodeId + "/";
+
+
+    document.getElementById(
+        "deleteModal"
+    ).classList.add("show");
+
+}
+
+
+function closeDeleteModal() {
+
+    document.getElementById(
+        "deleteModal"
+    ).classList.remove("show");
+
+}
+
+
+document.getElementById(
+    "deleteModal"
+).addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+
+            closeDeleteModal();
+
+        }
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

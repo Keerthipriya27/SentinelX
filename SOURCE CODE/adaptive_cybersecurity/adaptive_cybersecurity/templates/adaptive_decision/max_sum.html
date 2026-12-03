@@ -1,0 +1,956 @@
+{% extends 'adaptive_decision/base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+    Max-Sum Optimization | CyberSec
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/adaptive_decision/max_sum.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- PAGE HEADER -->
+
+<div class="top-header">
+
+    <div>
+
+        <span class="eyebrow">
+            ADAPTIVE DECISION ENGINE
+        </span>
+
+        <h1>
+            Max-Sum Optimization
+        </h1>
+
+        <p>
+            Evaluate security policies using distributed
+            utility calculation.
+        </p>
+
+    </div>
+
+
+    <div class="user-area">
+
+        <div class="user-icon">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Logged in as
+            </span>
+
+            <strong>
+                {{ username }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- INFORMATION -->
+
+<section class="info-card">
+
+    <div class="info-icon">
+
+        <i class="fa-solid fa-sliders"></i>
+
+    </div>
+
+
+    <div>
+
+        <span class="section-label">
+            HOW IT WORKS
+        </span>
+
+        <h2>
+            Evaluate policies using utility calculation
+        </h2>
+
+        <p>
+            The optimization stage evaluates every enabled
+            security policy. Each policy receives a utility
+            score based on protection, trust, neighboring
+            information, enforcement cost and conflict.
+            The policy with the highest utility becomes the
+            optimization result.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 01 -->
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 01
+            </span>
+
+            <h2>
+                Select Active Threat
+            </h2>
+
+            <p>
+                Choose the threat for which the policy
+                utilities will be calculated.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if active_threats %}
+
+
+    <div class="selector-area">
+
+        <div class="selector-field">
+
+            <label for="threatSelect">
+                Active Threat
+            </label>
+
+
+            <select id="threatSelect">
+
+                <option value="">
+                    Select a threat
+                </option>
+
+
+                {% for threat in active_threats %}
+
+                <option value="{{ threat.id }}"
+                    {% if selected_threat and selected_threat.id == threat.id %}
+                        selected
+                    {% endif %}>
+
+                    {{ threat.threat_id }}
+                    -
+                    {{ threat.node.node_id }}
+                    -
+                    {{ threat.get_threat_type_display }}
+                    -
+                    Risk
+                    {{ threat.risk_score|floatformat:2 }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <button type="button"
+                class="primary-button"
+                onclick="runMaxSum()">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            Run Max-Sum Optimization
+
+        </button>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <strong>
+            No active threats available
+        </strong>
+
+        <span>
+            Create or activate a threat in Threat Monitoring.
+        </span>
+
+    </div>
+
+
+    {% endif %}
+
+</section>
+
+
+
+{% if selected_threat %}
+
+
+<!-- STEP 02 -->
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 02
+            </span>
+
+            <h2>
+                Current Decision State
+            </h2>
+
+            <p>
+                Threat and belief information supplied to
+                the optimization stage.
+            </p>
+
+        </div>
+
+
+        <div class="risk-chip">
+
+            {{ selected_threat.risk_level }}
+
+        </div>
+
+    </div>
+
+
+    <div class="summary-grid">
+
+
+        <div class="summary-card">
+
+            <span>
+                THREAT ID
+            </span>
+
+            <strong>
+                {{ selected_threat.threat_id }}
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span>
+                NODE
+            </span>
+
+            <strong>
+                {{ selected_threat.node.node_id }}
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span>
+                LOCAL BELIEF
+            </span>
+
+            <strong>
+                {{ local_belief|floatformat:3 }}
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card highlight">
+
+            <span>
+                COMBINED BELIEF
+            </span>
+
+            <strong>
+                {{ combined_belief|floatformat:3 }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 03 -->
+
+<section class="formula-card">
+
+    <div class="formula-title">
+
+        <i class="fa-solid fa-calculator"></i>
+
+        <span>
+            STEP 03 — MAX-SUM UTILITY FUNCTION
+        </span>
+
+    </div>
+
+
+    <div class="formula">
+
+        <div class="formula-item">
+
+            <span>
+                Positive Factor
+            </span>
+
+            <strong>
+                Protection Benefit
+            </strong>
+
+        </div>
+
+
+        <b>
+            +
+        </b>
+
+
+        <div class="formula-item">
+
+            <span>
+                Positive Factor
+            </span>
+
+            <strong>
+                Trust Benefit
+            </strong>
+
+        </div>
+
+
+        <b>
+            +
+        </b>
+
+
+        <div class="formula-item">
+
+            <span>
+                Positive Factor
+            </span>
+
+            <strong>
+                Neighbor Benefit
+            </strong>
+
+        </div>
+
+
+        <b>
+            −
+        </b>
+
+
+        <div class="formula-item">
+
+            <span>
+                Negative Factor
+            </span>
+
+            <strong>
+                Enforcement Cost
+            </strong>
+
+        </div>
+
+
+        <b>
+            −
+        </b>
+
+
+        <div class="formula-item">
+
+            <span>
+                Negative Factor
+            </span>
+
+            <strong>
+                Conflict Penalty
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="simple-formula">
+
+        Utility
+
+        =
+
+        Protection Benefit
+
+        +
+
+        Trust Benefit
+
+        +
+
+        Neighbor Benefit
+
+        −
+
+        Enforcement Cost
+
+        −
+
+        Conflict Penalty
+
+    </div>
+
+</section>
+
+
+
+<!-- STEP 04 -->
+
+<section class="panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                STEP 04
+            </span>
+
+            <h2>
+                Policy Utility Analysis
+            </h2>
+
+            <p>
+                Compare the utility produced by each enabled
+                security policy.
+            </p>
+
+        </div>
+
+
+        <div class="count-badge">
+
+            {{ policy_results|length }}
+
+            POLICIES
+
+        </div>
+
+    </div>
+
+
+
+    {% if policy_results %}
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    POLICY
+                </th>
+
+                <th>
+                    ACTION
+                </th>
+
+                <th>
+                    PROTECTION
+                </th>
+
+                <th>
+                    TRUST
+                </th>
+
+                <th>
+                    NEIGHBOR
+                </th>
+
+                <th>
+                    COST
+                </th>
+
+                <th>
+                    CONFLICT
+                </th>
+
+                <th>
+                    UTILITY
+                </th>
+
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for result in policy_results %}
+
+            <tr
+                {% if forloop.first %}
+                    class="best-row"
+                {% endif %}
+            >
+
+
+                <!-- POLICY -->
+
+                <td>
+
+                    <div class="policy-cell">
+
+                        {% if forloop.first %}
+
+                        <span class="best-marker">
+                            MAX
+                        </span>
+
+                        {% endif %}
+
+
+                        <div>
+
+                            <strong>
+                                {{ result.policy.policy_name }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+
+                <!-- ACTION -->
+
+                <td>
+
+                    <span class="action-badge">
+
+                        {{ result.policy.get_action_display }}
+
+                    </span>
+
+                </td>
+
+
+
+                <!-- PROTECTION -->
+
+                <td>
+
+                    {{ result.protection_benefit|floatformat:3 }}
+
+                </td>
+
+
+
+                <!-- TRUST -->
+
+                <td>
+
+                    {{ result.trust_benefit|floatformat:3 }}
+
+                </td>
+
+
+
+                <!-- NEIGHBOR -->
+
+                <td>
+
+                    {{ result.neighbor_benefit|floatformat:3 }}
+
+                </td>
+
+
+
+                <!-- COST -->
+
+                <td>
+
+                    {{ result.enforcement_cost|floatformat:3 }}
+
+                </td>
+
+
+
+                <!-- CONFLICT -->
+
+                <td>
+
+                    {{ result.conflict_penalty|floatformat:3 }}
+
+                </td>
+
+
+
+                <!-- UTILITY -->
+
+                <td>
+
+                    <span class="utility-value">
+
+                        {{ result.utility|floatformat:3 }}
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-shield"></i>
+
+        <strong>
+            No enabled security policies available
+        </strong>
+
+        <span>
+            Create or enable policies from the Admin module.
+        </span>
+
+    </div>
+
+
+    {% endif %}
+
+</section>
+
+
+
+<!-- STEP 05 -->
+
+{% if selected_policy %}
+
+
+<section class="selected-policy">
+
+    <div class="selection-icon">
+
+        <i class="fa-solid fa-bullseye"></i>
+
+    </div>
+
+
+    <div class="selection-content">
+
+        <span>
+            STEP 05 — MAX-SUM RESULT
+        </span>
+
+
+        <h2>
+            {{ selected_policy.policy.policy_name }}
+        </h2>
+
+
+        <p>
+
+            Selected Action:
+
+            <strong>
+                {{ selected_policy.policy.get_action_display }}
+            </strong>
+
+        </p>
+
+    </div>
+
+
+    <div class="utility-score">
+
+        <small>
+            MAX UTILITY
+        </small>
+
+        <strong>
+            {{ selected_policy.utility|floatformat:3 }}
+        </strong>
+
+    </div>
+
+</section>
+
+
+{% endif %}
+
+
+
+<!-- EXPLANATION -->
+
+<section class="explanation">
+
+    <div class="explanation-icon">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+    </div>
+
+
+    <div>
+
+        <span class="section-label">
+            OPTIMIZATION RESULT
+        </span>
+
+        <h2>
+            What did Max-Sum do?
+        </h2>
+
+        <p>
+            The decision engine calculated a utility value
+            for every enabled security policy. These values
+            were compared, and the policy with the maximum
+            utility was identified as the optimization result.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- NEXT STAGE -->
+
+<section class="next-stage">
+
+    <div>
+
+        <span class="section-label">
+            NEXT STAGE
+        </span>
+
+        <h2>
+            Policy Selection
+        </h2>
+
+        <p>
+            Pass the selected threat and the maximum-utility
+            policy to the Policy Selection stage.
+        </p>
+
+    </div>
+
+
+    {% if selected_policy %}
+
+    <button type="button"
+            class="next-button"
+            onclick="openPolicySelectionWithResult()">
+
+        Continue to Policy Selection
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+    {% else %}
+
+    <button type="button"
+            class="next-button disabled-button"
+            disabled>
+
+        Policy Selection Unavailable
+
+    </button>
+
+    {% endif %}
+
+</section>
+
+
+{% else %}
+
+
+<!-- EMPTY -->
+
+<section class="empty-large">
+
+    <div class="empty-icon">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+    </div>
+
+
+    <h2>
+        No Active Threat Selected
+    </h2>
+
+
+    <p>
+        Select an active threat above to calculate
+        policy utilities.
+    </p>
+
+
+    <button type="button"
+            class="empty-button"
+            onclick="openMessagePassing()">
+
+        Back to Message Passing
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+    </button>
+
+</section>
+
+
+{% endif %}
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <span>
+        Adaptive Policy-Oriented Cybersecurity
+    </span>
+
+    <span>
+        •
+    </span>
+
+    <span>
+        Max-Sum Decision Engine
+    </span>
+
+</footer>
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+
+function runMaxSum() {
+
+    const threatSelect =
+        document.getElementById("threatSelect");
+
+    const threatId =
+        threatSelect.value;
+
+
+    if (!threatId) {
+
+        alert(
+            "Please select an active threat."
+        );
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "{% url 'max_sum' %}" +
+        "?threat_id=" +
+        encodeURIComponent(threatId);
+
+}
+
+
+
+function openPolicySelectionWithResult() {
+
+    {% if selected_threat and selected_policy %}
+
+    window.location.href =
+        "{% url 'policy_selection' %}" +
+        "?threat_id={{ selected_threat.id }}" +
+        "&policy_id={{ selected_policy.policy.id }}";
+
+    {% endif %}
+
+}
+
+
+function openMessagePassing() {
+
+    {% if selected_threat %}
+
+    window.location.href =
+        "{% url 'message_passing' %}" +
+        "?threat_id={{ selected_threat.id }}";
+
+    {% else %}
+
+    window.location.href =
+        "{% url 'message_passing' %}";
+
+    {% endif %}
+
+}
+
+
+</script>
+
+{% endblock %}

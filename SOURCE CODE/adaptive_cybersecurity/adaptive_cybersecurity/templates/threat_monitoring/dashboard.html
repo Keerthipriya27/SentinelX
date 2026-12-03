@@ -1,0 +1,1721 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Threat Monitoring Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/threat_monitoring/dashboard.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     MOBILE HEADER
+===================================================== -->
+
+<header class="mobile-header">
+
+    <div class="mobile-brand">
+
+        <div class="mobile-logo">
+
+            <i class="fa-solid fa-shield-virus"></i>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                ADAPTIVE
+            </strong>
+
+            <span>
+                Threat Monitoring
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button type="button"
+            class="mobile-menu"
+            onclick="toggleSidebar()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar"
+       id="sidebar">
+
+
+    <!-- BRAND -->
+
+    <div class="sidebar-header">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-shield-virus"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                ADAPTIVE
+            </span>
+
+            <h2>
+                Cybersecurity
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MODULE -->
+
+    <div class="module-title">
+        THREAT MONITORING
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-menu">
+
+
+        <button type="button"
+                class="menu-item active"
+                onclick="openDashboard()">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="menu-item"
+                onclick="openNodes()">
+
+            <i class="fa-solid fa-network-wired"></i>
+
+            <span>
+                View Nodes
+            </span>
+
+        </button>
+
+        <button type="button"
+                class="menu-item"
+                onclick="openAddThreat()">
+
+            <i class="fa-solid fa-plus-circle"></i>
+
+            <span>
+                Add Threat
+            </span>
+
+        </button>
+
+        <button type="button"
+                class="menu-item"
+                onclick="openThreats()">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <span>
+                View Threats
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="menu-item"
+                onclick="openRiskAnalysis()">
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>
+                Risk Analysis
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="menu-item"
+                onclick="openHistory()">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>
+                Threat History
+            </span>
+
+        </button>
+
+
+        <button type="button"
+                class="menu-item"
+                onclick="openNetworkStatus()">
+
+            <i class="fa-solid fa-server"></i>
+
+            <span>
+                Network Status
+            </span>
+
+        </button>
+        
+    
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-status">
+
+            <span class="sidebar-status-dot"></span>
+
+            <div>
+
+                <strong>
+                    Monitoring Active
+                </strong>
+
+                <small>
+                    Threat engine online
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button type="button"
+                class="logout-button"
+                onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </button>
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     onclick="closeSidebar()">
+</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================== -->
+
+    <header class="topbar">
+
+        <div>
+
+            <span class="page-label">
+                SECURITY OPERATIONS
+            </span>
+
+            <h1>
+                Threat Monitoring Dashboard
+            </h1>
+
+        </div>
+
+
+        <div class="monitor-user">
+
+            <div class="status-dot"></div>
+
+
+            <div class="user-details">
+
+                <span>
+                    MONITORING USER
+                </span>
+
+                <strong>
+                    {{ username }}
+                </strong>
+
+            </div>
+
+
+            <div class="user-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <section class="dashboard-content">
+
+
+        <!-- =================================================
+             WELCOME
+        ================================================== -->
+
+        <section class="welcome-section">
+
+
+            <div class="welcome-content">
+
+                <span>
+                    THREAT INTELLIGENCE CENTER
+                </span>
+
+                <h2>
+                    Welcome, {{ username }}
+                </h2>
+
+                <p>
+                    Monitor network activity, identify threats,
+                    calculate risk levels and prepare security
+                    information for adaptive decision-making.
+                </p>
+
+
+                <div class="welcome-actions">
+
+                    <button type="button"
+                            class="primary-action"
+                            onclick="openAddThreat()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add New Threat
+
+                    </button>
+
+
+                    <button type="button"
+                            class="secondary-action"
+                            onclick="openRiskAnalysis()">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Analyze Risk
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="welcome-status">
+
+                <div class="welcome-status-icon">
+
+                    <i class="fa-solid fa-radar"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        MONITORING STATUS
+                    </span>
+
+                    <strong>
+                        ACTIVE
+                    </strong>
+
+                    <small>
+                        Threat intelligence online
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL NODES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon nodes">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        TOTAL NODES
+                    </span>
+
+                    <strong>
+                        {{ total_nodes }}
+                    </strong>
+
+                    <small>
+                        Registered network nodes
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-action"
+                        onclick="openNodes()">
+
+                    View →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ACTIVE NODES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon active">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        ACTIVE NODES
+                    </span>
+
+                    <strong>
+                        {{ active_nodes }}
+                    </strong>
+
+                    <small>
+                        Currently active
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-action"
+                        onclick="openNetworkStatus()">
+
+                    Status →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- TOTAL THREATS -->
+
+            <div class="stat-card threat-stat">
+
+                <div class="stat-icon threats">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        TOTAL THREATS
+                    </span>
+
+                    <strong>
+                        {{ total_threats }}
+                    </strong>
+
+                    <small>
+                        Recorded threat events
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-action warning"
+                        onclick="openThreats()">
+
+                    Review →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- CRITICAL -->
+
+            <div class="stat-card critical-card">
+
+                <div class="stat-icon critical">
+
+                    <i class="fa-solid fa-skull-crossbones"></i>
+
+                </div>
+
+
+                <div class="stat-information">
+
+                    <span>
+                        CRITICAL THREATS
+                    </span>
+
+                    <strong>
+                        {{ critical_threats }}
+                    </strong>
+
+                    <small>
+                        Highest risk classification
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="stat-action critical-action"
+                        onclick="openRiskAnalysis()">
+
+                    Analyze →
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CURRENT RISK
+        ================================================== -->
+
+        <section class="risk-banner">
+
+
+            <div class="risk-banner-left">
+
+                <div class="risk-banner-icon">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        CURRENT RISK OVERVIEW
+                    </span>
+
+                    <h3>
+                        Threat risk information is available
+                        for adaptive analysis.
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="latest-risk">
+
+                <span>
+                    HIGHEST CURRENT RISK
+                </span>
+
+                <strong>
+                    {{ latest_risk|floatformat:2 }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTENT GRID
+        ================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- =================================================
+                 RECENT THREATS
+            ================================================== -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span>
+                            THREAT INTELLIGENCE
+                        </span>
+
+                        <h3>
+                            Recent Threats
+                        </h3>
+
+                    </div>
+
+
+                    <button type="button"
+                            onclick="openThreats()">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="recent-threat-list">
+
+
+                    {% for threat in recent_threats %}
+
+                    <div class="threat-row">
+
+
+                        <div class="threat-icon
+                            threat-{{ threat.risk_level|lower }}">
+
+                            {% if threat.risk_level == 'CRITICAL' %}
+
+                                <i class="fa-solid fa-skull-crossbones"></i>
+
+                            {% elif threat.risk_level == 'HIGH' %}
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            {% elif threat.risk_level == 'MEDIUM' %}
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="threat-information">
+
+                            <strong>
+                                {{ threat.threat_id }}
+                            </strong>
+
+                            <span>
+                                {{ threat.threat_type }}
+                                ·
+                                {{ threat.node.node_id }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="threat-risk">
+
+                            <strong>
+                                {{ threat.risk_score|floatformat:2 }}
+                            </strong>
+
+                            <span class="risk-badge
+                                badge-{{ threat.risk_level|lower }}">
+
+                                {{ threat.risk_level }}
+
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                    {% empty %}
+
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+
+                            <i class="fa-solid fa-shield-check"></i>
+
+                        </div>
+
+                        <h4>
+                            No Threats Detected
+                        </h4>
+
+                        <p>
+                            No threat events have been recorded yet.
+                        </p>
+
+
+                        <button type="button"
+                                onclick="openAddThreat()">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add Threat
+
+                        </button>
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RISK DISTRIBUTION
+            ================================================== -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span>
+                            RISK ANALYSIS
+                        </span>
+
+                        <h3>
+                            Risk Distribution
+                        </h3>
+
+                    </div>
+
+
+                    <button type="button"
+                            onclick="openRiskAnalysis()">
+
+                        Analyze
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="risk-list">
+
+
+                    <!-- LOW -->
+
+                    <div class="risk-row">
+
+                        <div class="risk-row-top">
+
+                            <div class="risk-label">
+
+                                <span class="risk-dot low"></span>
+
+                                <span>
+                                    LOW
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                {{ low_threats }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="risk-progress">
+
+                            <span id="lowBar"></span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MEDIUM -->
+
+                    <div class="risk-row">
+
+                        <div class="risk-row-top">
+
+                            <div class="risk-label">
+
+                                <span class="risk-dot medium"></span>
+
+                                <span>
+                                    MEDIUM
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                {{ medium_threats }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="risk-progress">
+
+                            <span id="mediumBar"></span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- HIGH -->
+
+                    <div class="risk-row">
+
+                        <div class="risk-row-top">
+
+                            <div class="risk-label">
+
+                                <span class="risk-dot high"></span>
+
+                                <span>
+                                    HIGH
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                {{ high_threats }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="risk-progress">
+
+                            <span id="highBar"></span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CRITICAL -->
+
+                    <div class="risk-row">
+
+                        <div class="risk-row-top">
+
+                            <div class="risk-label">
+
+                                <span class="risk-dot critical-risk"></span>
+
+                                <span>
+                                    CRITICAL
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                {{ critical_threats }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="risk-progress">
+
+                            <span id="criticalBar"></span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="risk-footer">
+
+
+                    <div>
+
+                        <span class="risk-footer-dot"></span>
+
+                        <span>
+                            Total active threats
+                        </span>
+
+                    </div>
+
+
+                    <strong>
+                        {{ active_threats }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOWER GRID
+        ================================================== -->
+
+        <section class="lower-grid">
+
+
+            <!-- NETWORK STATUS -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span>
+                            NETWORK MONITORING
+                        </span>
+
+                        <h3>
+                            Network Status
+                        </h3>
+
+                    </div>
+
+
+                    <button type="button"
+                            onclick="openNetworkStatus()">
+
+                        View
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="network-summary">
+
+
+                    <div class="network-item">
+
+                        <div class="network-icon online">
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ active_nodes }}
+                            </strong>
+
+                            <span>
+                                Active Nodes
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="network-item">
+
+                        <div class="network-icon warning">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ active_threats }}
+                            </strong>
+
+                            <span>
+                                Active Threats
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="network-item">
+
+                        <div class="network-icon resolved">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ resolved_threats }}
+                            </strong>
+
+                            <span>
+                                Resolved Threats
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MONITORING PROCESS -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span>
+                            SECURITY WORKFLOW
+                        </span>
+
+                        <h3>
+                            Monitoring Process
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="workflow">
+
+
+                    <button type="button"
+                            class="workflow-step"
+                            onclick="openThreats()">
+
+                        <div class="workflow-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Threat Detection
+                            </strong>
+
+                            <span>
+                                Identify suspicious activity.
+                            </span>
+
+                        </div>
+
+                    </button>
+
+
+                    <div class="workflow-line"></div>
+
+
+                    <button type="button"
+                            class="workflow-step"
+                            onclick="openRiskAnalysis()">
+
+                        <div class="workflow-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Risk Calculation
+                            </strong>
+
+                            <span>
+                                Calculate and classify threat risk.
+                            </span>
+
+                        </div>
+
+                    </button>
+
+
+                    <div class="workflow-line"></div>
+
+
+                    <button type="button"
+                            class="workflow-step"
+                            onclick="openAdaptiveDecision()">
+
+                        <div class="workflow-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Adaptive Decision
+                            </strong>
+
+                            <span>
+                                Send threat information to the
+                                adaptive decision engine.
+                            </span>
+
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             ARCHITECTURE
+        ================================================== -->
+
+        <section class="architecture-card">
+
+
+            <div class="architecture-header">
+
+                <div>
+
+                    <span>
+                        ADAPTIVE CYBERSECURITY FRAMEWORK
+                    </span>
+
+                    <h3>
+                        Threat Monitoring → Adaptive Decision
+                    </h3>
+
+                </div>
+
+
+                <span class="architecture-badge">
+                    ACTIVE PIPELINE
+                </span>
+
+            </div>
+
+
+
+            <div class="architecture-flow">
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openNodes()">
+
+                    <div class="architecture-icon">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                    </div>
+
+                    <strong>
+                        Network Nodes
+                    </strong>
+
+                    <span>
+                        Monitor
+                    </span>
+
+                </button>
+
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+
+                <button type="button"
+                        class="architecture-node current"
+                        onclick="openDashboard()">
+
+                    <div class="architecture-icon">
+
+                        <i class="fa-solid fa-shield-virus"></i>
+
+                    </div>
+
+                    <strong>
+                        Threat Monitoring
+                    </strong>
+
+                    <span>
+                        Analyze Risk
+                    </span>
+
+                </button>
+
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openAdaptiveDecision()">
+
+                    <div class="architecture-icon">
+
+                        <i class="fa-solid fa-diagram-project"></i>
+
+                    </div>
+
+                    <strong>
+                        Adaptive Decision
+                    </strong>
+
+                    <span>
+                        Select Policy
+                    </span>
+
+                </button>
+
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+
+                <button type="button"
+                        class="architecture-node"
+                        onclick="openAdaptiveDecision()">
+
+                    <div class="architecture-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <strong>
+                        Mitigation
+                    </strong>
+
+                    <span>
+                        Respond
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SYSTEM INFORMATION
+        ================================================== -->
+
+        <section class="system-info-grid">
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-server"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        NODES
+                    </span>
+
+                    <strong>
+                        {{ total_nodes }} Registered
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-bug"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        THREATS
+                    </span>
+
+                    <strong>
+                        {{ total_threats }} Recorded
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        CURRENT RISK
+                    </span>
+
+                    <strong>
+                        {{ latest_risk|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="info-box">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        ACCESS
+                    </span>
+
+                    <strong>
+                        Authenticated
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer>
+
+        <span>
+            © 2026 Adaptive Policy-Oriented Cybersecurity
+        </span>
+
+        <span>
+            Threat Monitoring Module
+        </span>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+function openDashboard() {
+
+    window.location.href =
+        "{% url 'threat_monitoring_dashboard' %}";
+
+}
+
+
+function openNodes() {
+
+    window.location.href =
+        "{% url 'threat_nodes' %}";
+
+}
+
+
+function openThreats() {
+
+    window.location.href =
+        "{% url 'threat_list' %}";
+
+}
+
+
+function openAddThreat() {
+
+    window.location.href =
+        "{% url 'add_threat' %}";
+
+}
+
+
+function openRiskAnalysis() {
+
+    window.location.href =
+        "{% url 'risk_analysis' %}";
+
+}
+
+
+function openHistory() {
+
+    window.location.href =
+        "{% url 'threat_history' %}";
+
+}
+
+
+function openNetworkStatus() {
+
+    window.location.href =
+        "{% url 'network_status' %}";
+
+}
+
+
+function openAdaptiveDecision() {
+
+    window.location.href =
+        "{% url 'decision_login' %}";
+
+}
+
+
+function logout() {
+
+    window.location.href =
+        "{% url 'threat_logout' %}";
+
+}
+
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+
+function toggleSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("sidebarOverlay");
+
+    sidebar.classList.toggle("open");
+
+    overlay.classList.toggle("visible");
+
+}
+
+
+function closeSidebar() {
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("sidebarOverlay");
+
+    sidebar.classList.remove("open");
+
+    overlay.classList.remove("visible");
+
+}
+
+
+
+/* =====================================================
+   RISK BAR CALCULATION
+===================================================== */
+
+
+const lowCount =
+    Number("{{ low_threats|default:0 }}");
+
+const mediumCount =
+    Number("{{ medium_threats|default:0 }}");
+
+const highCount =
+    Number("{{ high_threats|default:0 }}");
+
+const criticalCount =
+    Number("{{ critical_threats|default:0 }}");
+
+
+const totalRiskCount =
+    lowCount +
+    mediumCount +
+    highCount +
+    criticalCount;
+
+
+function setRiskBar(id, count) {
+
+    const bar =
+        document.getElementById(id);
+
+    if (!bar) {
+        return;
+    }
+
+
+    let percentage = 0;
+
+
+    if (totalRiskCount > 0) {
+
+        percentage =
+            (count / totalRiskCount) * 100;
+
+    }
+
+
+    bar.style.width =
+        percentage + "%";
+
+}
+
+
+setRiskBar(
+    "lowBar",
+    lowCount
+);
+
+
+setRiskBar(
+    "mediumBar",
+    mediumCount
+);
+
+
+setRiskBar(
+    "highBar",
+    highCount
+);
+
+
+setRiskBar(
+    "criticalBar",
+    criticalCount
+);
+
+
+
+/* =====================================================
+   CLOSE MOBILE SIDEBAR AFTER NAVIGATION
+===================================================== */
+
+
+document.querySelectorAll(
+    ".menu-item"
+).forEach(
+    function(button) {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                if (window.innerWidth <= 900) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        if (window.innerWidth > 900) {
+
+            closeSidebar();
+
+        }
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
